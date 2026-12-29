@@ -2318,4 +2318,26 @@ document.addEventListener('keydown',event=>{
 </script>
 
 
+
+<style id="mobile-motion-effects-fix">
+/* Mobile motion fix: restore the character float removed by the old mobile override. */
+@media(max-width:650px){
+  .hero>img{
+    animation:mobileCharacterFloat 6s ease-in-out 1.2s infinite !important;
+    will-change:translate;
+  }
+  .meteor-field{display:block!important;z-index:3!important;overflow:hidden!important}
+  .meteor-field i{display:block!important;height:58px!important;animation:meteorFall var(--md) linear var(--delay) infinite!important}
+  .meteor-field i:nth-child(3),.meteor-field i:nth-child(5){display:block!important}
+  .artist-character-overlay img{
+    animation:mobileCharacterFloat 7s ease-in-out infinite!important;
+    will-change:translate;
+  }
+}
+@keyframes mobileCharacterFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -9px}
+}
+</style>
+
 </body></html>
