@@ -1446,6 +1446,104 @@ h1{font-size:clamp(38px,6vw,78px);line-height:.98;font-weight:400;margin:16px 0}
 }
 </style>
 
+
+<style id="mobile-hero-overlap-fix">
+/* Mobile-only layout correction: keep the hero copy and portrait in separate zones. */
+@media (max-width:650px){
+  .site-nav{
+    min-height:72px!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:10px!important;
+    padding:9px 16px!important;
+  }
+  .site-brand{width:calc(100% - 76px)!important;flex:1 1 auto!important;min-width:0!important}
+  .brand-banner{max-height:58px!important}
+  .menu-toggle{flex:0 0 auto!important}
+  .site-links{display:none!important}
+  .site-nav.menu-open .site-links{
+    display:flex!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:10px 18px!important;
+    padding:12px 0 10px!important;
+  }
+  .site-nav.menu-open{flex-wrap:wrap!important}
+  .site-links a:not(.book-link){padding:8px 2px!important;margin:0!important;font-size:10px!important}
+  .site-links .book-link{margin:0!important;padding:11px 16px!important;font-size:13px!important}
+  .hero{
+    min-height:0!important;
+    height:auto!important;
+    padding:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+  }
+  .hero:before{
+    width:84%!important;
+    height:48%!important;
+    right:8%!important;
+    bottom:0!important;
+  }
+  .hero:after{
+    background:linear-gradient(180deg,rgba(33,15,27,.04) 0%,rgba(33,15,27,.08) 58%,rgba(33,15,27,.18) 100%)!important;
+  }
+  .hero-copy{
+    position:relative!important;
+    inset:auto!important;
+    order:0!important;
+    width:100%!important;
+    max-width:none!important;
+    padding:58px 24px 26px!important;
+    margin:0!important;
+    z-index:4!important;
+    transform:none!important;
+  }
+  .hero-copy .eyebrow{font-size:9px!important;letter-spacing:.2em!important}
+  .hero-copy h1{
+    font-size:clamp(38px,10vw,54px)!important;
+    line-height:1.02!important;
+    margin:14px 0 16px!important;
+    max-width:100%!important;
+    overflow-wrap:normal!important;
+  }
+  .hero-copy .subbrand{font-size:clamp(18px,5vw,23px)!important;line-height:1.35!important}
+  .hero-copy .lead{font-size:15px!important;line-height:1.6!important;max-width:100%!important;margin:16px 0 0!important}
+  .hero-copy .cta{
+    display:inline-flex!important;
+    max-width:100%!important;
+    margin-top:20px!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  .hero>img{
+    position:relative!important;
+    inset:auto!important;
+    order:1!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:560px!important;
+    aspect-ratio:4/5!important;
+    object-fit:contain!important;
+    object-position:center bottom!important;
+    margin:0 auto!important;
+    z-index:1!important;
+    opacity:1!important;
+    transform:none!important;
+    animation:none!important;
+  }
+}
+@media(max-width:390px){
+  .hero-copy{padding:48px 20px 22px!important}
+  .hero-copy h1{font-size:38px!important}
+  .hero-copy .cta{padding:13px 16px!important;font-size:10px!important;letter-spacing:.08em!important}
+}
+</style>
+
 </head>
 <body>
 <nav class="site-nav" id="siteNav" aria-label="Main navigation">
