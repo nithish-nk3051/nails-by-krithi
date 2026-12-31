@@ -2392,7 +2392,7 @@ function renderMenu(){const signedIn=sessionStorage.getItem('krithiPreviewSigned
 ['My Courses','#courses','<path d="m3 8 9-4 9 4-9 4zM6 10v6c3.8 2.8 8.2 2.8 12 0v-6M21 8v7"/>'],
 ['Appointments','#appointments','<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17h6"/>'],
 ['Contact','#contact','<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>']
-];const selected=sessionStorage.getItem('krithiPreviewSelectedSection')||'';menu.innerHTML='<div class="menu-top"><span>'+(signedIn?'Welcome back':'New customer?')+'</span><button type="button" id="previewSignUp">'+(signedIn?'My Account':'Sign Up')+'</button></div>'+items.map(([label,href,path])=>'<a href="'+href+'" data-account-section="'+label+'" class="'+(selected===label?'is-selected':'')+'">'+icon(path)+'<span>'+label+'</span></a>').join('')+(signedIn?'<div class="menu-separator"></div><button class="menu-item" id="previewSignOut">'+icon('<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>')+'<span>Sign Out</span></button>':'');}
+];const selected=sessionStorage.getItem('krithiPreviewSelectedSection')||'';menu.innerHTML='<div class="menu-top"><span>'+(signedIn?'Welcome back':'New customer?')+'</span><button type="button" id="previewSignUp">'+(signedIn?'My Account':'Sign Up')+'</button></div>'+items.map(([label,href,path])=>'<a href="'+href+'" data-account-section="'+label+'" class="'+(selected===label?'is-selected':'')+'">'+icon(path)+'<span class="menu-label">'+label+'</span></a>').join('')+(signedIn?'<div class="menu-separator"></div><button class="menu-item" id="previewSignOut">'+icon('<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>')+'<span>Sign Out</span></button>':'');}
 function openAuth(section){stage=0;form.reset();$('otpArea').hidden=true;$('authSubmit').textContent='Continue';$('authTitle').textContent='Welcome to Nails by Krithi';$('authDescription').textContent=section?'Please sign in or create an account to access '+section+'.':'Sign in or create an account using your mobile number.';$('authHint').textContent='Preview mode: no SMS is sent. Use demo OTP 123456.';showModal(auth);menu.hidden=true;}
 renderMenu();trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));});
 menu.addEventListener('click',e=>{const link=e.target.closest('[data-account-section]');if(link){sessionStorage.setItem('krithiPreviewSelectedSection',link.dataset.accountSection);menu.querySelectorAll('[data-account-section]').forEach(item=>item.classList.toggle('is-selected',item===link));if(sessionStorage.getItem('krithiPreviewSignedIn')!=='yes'){e.preventDefault();openAuth(link.dataset.accountSection);}else{menu.hidden=true;}}if(e.target.closest('#previewSignUp')){openAuth('your Nails by Krithi account');}if(e.target.closest('#previewSignOut')){sessionStorage.removeItem('krithiPreviewSignedIn');sessionStorage.removeItem('krithiPreviewSelectedSection');renderMenu();menu.hidden=true;}});
@@ -2498,5 +2498,26 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
 #accountMenu > a:focus-visible > span:last-child::after{transform:scaleX(1)}
 #accountMenu > a.is-selected .menu-icon{color:#f4d79c}
 @media(prefers-reduced-motion:reduce){#accountMenu > a > span:last-child::after{transition:none}}
+</style>
+<style id="account-menu-gold-underline-fix">
+#accountMenu>a{overflow:visible!important}
+#accountMenu>a .menu-label{
+ position:relative!important;display:inline-block!important;
+ padding-bottom:5px!important;
+}
+#accountMenu>a .menu-label::after{
+ content:""!important;position:absolute!important;
+ left:0!important;bottom:0!important;width:100%!important;height:2px!important;
+ background:linear-gradient(90deg,#b98951,#f4d79c,#b98951)!important;
+ transform:scaleX(0)!important;transform-origin:left center!important;
+ opacity:1!important;transition:transform .3s ease!important;
+ box-shadow:0 0 6px #e7bd91!important;
+}
+#accountMenu>a:hover .menu-label::after,
+#accountMenu>a:focus-visible .menu-label::after,
+#accountMenu>a.is-selected .menu-label::after{transform:scaleX(1)!important}
+#accountMenu>a:hover .menu-icon,
+#accountMenu>a.is-selected .menu-icon{color:#f4d79c!important}
+@media(prefers-reduced-motion:reduce){#accountMenu>a .menu-label::after{transition:none!important}}
 </style>
 </body></html>
