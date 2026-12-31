@@ -2405,4 +2405,24 @@ const menuBtn=nav.querySelector('.menu-toggle');if(menuBtn)menuBtn.addEventListe
 document.addEventListener('click',e=>{if(!e.target.closest('.account-wrap')){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}});
 })();
 </script>
+<style id="account-menu-solid-override">
+/* Keep the account panel fully opaque even inside the mobile glass navigation. */
+#accountMenu,
+.site-nav #accountMenu,
+.site-nav.menu-open #accountMenu,
+.account-wrap #accountMenu{
+  background:rgb(43,23,39)!important;
+  background-color:rgb(43,23,39)!important;
+  background-image:none!important;
+  opacity:1!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  isolation:isolate!important;
+  z-index:2147483000!important;
+}
+#accountMenu::before,#accountMenu::after{content:none!important;display:none!important}
+#accountMenu *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
 </body></html>
