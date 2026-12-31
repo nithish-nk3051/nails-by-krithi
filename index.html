@@ -2608,6 +2608,7 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
     <div class="profile-nav-group"><div class="profile-nav-heading"><span class="nav-symbol">♙</span> Account Settings</div><button type="button" class="profile-nav-link active" data-profile-tab="personal">Profile Information</button><button type="button" class="profile-nav-link" data-profile-tab="address">Manage Addresses</button></div>
     <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">♡</span> Favourites</button><button type="button" class="profile-nav-link" data-profile-tab="wishlist">Wishlist</button></div>
     <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">✧</span> Learning & Visits</button><button type="button" class="profile-nav-link" data-profile-tab="courses">My Courses</button><button type="button" class="profile-nav-link" data-profile-tab="appointments">Appointments</button></div>
+    <div class="profile-logout-wrap"><button type="button" class="profile-logout" id="profileLogout"><span aria-hidden="true">↪</span> Logout</button></div>
    </nav>
   </aside>
   <main class="profile-main">
@@ -3594,6 +3595,14 @@ function load(){const d=read();keys.forEach(id=>{const el=document.getElementByI
 function open(){load();page.classList.add('open');document.body.style.overflow='hidden';}
 function close(){page.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('profileBack').addEventListener('click',close);
+document.getElementById('profileLogout').addEventListener('click',()=>{
+ if(!window.confirm('Are you sure you want to log out of your Nails by Krithi account?')) return;
+ sessionStorage.removeItem('krithiPreviewSignedIn');
+ sessionStorage.removeItem('krithiPreviewPhone');
+ sessionStorage.removeItem('krithiPreviewSelectedSection');
+ close();
+ window.location.reload();
+});
 document.querySelectorAll('[data-profile-edit]').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]');card.querySelectorAll('input,textarea').forEach(el=>el.disabled=false);card.querySelector('.profile-save-row').hidden=false;card.querySelector('.profile-status').textContent='';btn.hidden=true;}));
 form.querySelectorAll('.profile-cancel').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]');load();card.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);card.querySelector('.profile-save-row').hidden=true;card.querySelector('.profile-edit').hidden=false;}));
 form.querySelectorAll('.profile-save').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]'),group=card.dataset.profileGroup,d=read();if(group==='personal'){d.profileName=document.getElementById('profileName').value.trim();d.gender=form.querySelector('input[name="gender"]:checked')?.value||'';if(!d.profileName){card.querySelector('.profile-status').textContent='Please enter your name.';return;}}if(group==='email'){const el=document.getElementById('profileEmail');if(el.value&&!el.checkValidity()){card.querySelector('.profile-status').textContent='Please enter a valid email address.';return;}d.profileEmail=el.value.trim();}if(group==='address')d.profileAddress=document.getElementById('profileAddress').value.trim();if(group==='mobile'){const el=document.getElementById('profileMobile');if(!/^[0-9]{10}$/.test(el.value.trim())){card.querySelector('.profile-status').textContent='Enter a valid 10-digit mobile number.';return;}d.profileMobile=el.value.trim();}localStorage.setItem('krithiCustomerProfile',JSON.stringify(d));card.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);card.querySelector('.profile-save-row').hidden=true;card.querySelector('.profile-edit').hidden=false;card.querySelector('.profile-status').textContent='Changes saved on this device.';load();}));
@@ -3622,5 +3631,12 @@ window.krithiOpenProfile=open;window.krithiCloseProfile=close;
  #krithiProfilePage{padding:10px!important}
  #krithiProfilePage .profile-layout{grid-template-columns:1fr!important;gap:14px!important}
 }
+</style>
+<style id="profile-logout-styles">
+#krithiProfilePage .profile-logout-wrap{padding:13px 18px 16px;border-top:1px solid #eadfe4;background:#fff}
+#krithiProfilePage .profile-logout{width:100%;display:flex;align-items:center;gap:13px;padding:12px 10px;border:0;border-radius:8px;background:transparent;color:#8a7d82;font:500 15px/1.3 Arial,sans-serif;text-align:left;cursor:pointer;transition:background .2s ease,color .2s ease}
+#krithiProfilePage .profile-logout span{font-size:22px;color:#b99561}
+#krithiProfilePage .profile-logout:hover{background:#f8f1f3;color:#6f4c5d}
+#krithiProfilePage .profile-logout:focus-visible{outline:2px solid #c9a16d;outline-offset:2px}
 </style>
 </body></html>
