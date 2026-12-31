@@ -2557,6 +2557,979 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
 }
 </style>
 <style id="krithi-profile-page-styles">
+#krithiProfilePage{position:fixed;inset:0;z-index:1800;display:none;overflow:auto;background:#f4eff1;color:#2b1727;padding:clamp(18px,3vw,38px)}
+#krithiProfilePage.open{display:block}
+#krithiProfilePage .profile-layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+#krithiProfilePage .profile-sidebar{display:grid;gap:14px}
+#krithiProfilePage .profile-welcome,#krithiProfilePage .profile-nav{background:#fff;border:1px solid #eadfe4;border-radius:12px;box-shadow:0 8px 25px #2b17270a;overflow:hidden}
+#krithiProfilePage .profile-welcome{display:flex;align-items:center;gap:14px;padding:20px}
+#krithiProfilePage .profile-avatar{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e8c5b8,#b98b9f);color:#fff;font:600 20px Georgia,serif}
+#krithiProfilePage .profile-welcome small{display:block;color:#887782;font:13px Arial,sans-serif;margin-bottom:5px}
+#krithiProfilePage .profile-welcome strong{display:block;color:#2b1727;font:600 17px Georgia,serif}
+#krithiProfilePage .profile-nav-group{padding:8px 0;border-bottom:1px solid #f0e9ec}
+#krithiProfilePage .profile-nav-group:last-child{border-bottom:0}
+#krithiProfilePage .profile-nav-heading{width:100%;display:flex;align-items:center;gap:13px;padding:17px 20px;border:0;background:transparent;text-align:left;color:#6c5864;font:600 14px Arial,sans-serif;letter-spacing:.04em}
+#krithiProfilePage .profile-nav-heading .nav-symbol{width:22px;color:#b88e62;font-size:18px;text-align:center}
+#krithiProfilePage .profile-nav-link{display:flex;align-items:center;gap:10px;width:100%;padding:13px 20px 13px 54px;border:0;background:transparent;color:#54444e;text-align:left;font:14px Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+#krithiProfilePage .profile-nav-link:hover,#krithiProfilePage .profile-nav-link.active{background:#f7eff2;color:#82566d}
+#krithiProfilePage .profile-nav-link.active{font-weight:600;border-left:3px solid #bd9668;padding-left:51px}
+#krithiProfilePage .profile-main{min-width:0;background:#fff;border:1px solid #eadfe4;border-radius:12px;padding:clamp(22px,3vw,40px);box-shadow:0 8px 25px #2b17270a}
+#krithiProfilePage .profile-back{border:0;background:none;color:#9a765b;font:500 14px Arial,sans-serif;padding:0 0 22px;cursor:pointer}
+#krithiProfilePage .profile-title{font:normal 30px Georgia,serif;color:#2b1727;margin:0 0 25px}
+#krithiProfilePage .profile-card{background:#fff;border:0;border-bottom:1px solid #eee6e9;border-radius:0;padding:10px 0 28px;margin:0 0 22px;box-shadow:none}
+#krithiProfilePage .profile-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+#krithiProfilePage .profile-card-head{display:flex;justify-content:flex-start;align-items:center;gap:20px;margin-bottom:22px}
+#krithiProfilePage h3{font:600 19px Georgia,serif;margin:0;color:#29232a}
+#krithiProfilePage .profile-edit{border:0;background:none;color:#a77b50;font:600 14px Arial,sans-serif;cursor:pointer;padding:7px}
+#krithiProfilePage .profile-field{margin:0 0 19px}
+#krithiProfilePage .profile-field:last-child{margin-bottom:0}
+#krithiProfilePage .profile-field label{display:block;font:14px Arial,sans-serif;color:#665e64;margin-bottom:9px}
+#krithiProfilePage input,#krithiProfilePage textarea{box-sizing:border-box;width:100%;min-height:52px;padding:14px 16px;border:1px solid #e2d9de;background:#faf8f9;color:#4b454a;border-radius:4px;font:15px Arial,sans-serif;outline:none}
+#krithiProfilePage input:disabled,#krithiProfilePage textarea:disabled{color:#777;background:#faf8f9}
+#krithiProfilePage input:not(:disabled),#krithiProfilePage textarea:not(:disabled){border-color:#bd9668;background:#fff;box-shadow:0 0 0 2px #bd96681a}
+#krithiProfilePage textarea{min-height:90px;resize:vertical}
+#krithiProfilePage .gender-options{display:flex;gap:28px;align-items:center;padding:8px 0 2px;flex-wrap:wrap}
+#krithiProfilePage .gender-options label{display:flex;align-items:center;gap:9px;margin:0;font-size:15px}
+#krithiProfilePage .gender-options input{width:18px;min-height:18px;height:18px;accent-color:#9b7654}
+#krithiProfilePage .profile-save-row{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#krithiProfilePage .profile-save-row[hidden]{display:none}
+#krithiProfilePage .profile-save,#krithiProfilePage .profile-cancel{border-radius:999px;padding:11px 22px;font:600 14px Arial,sans-serif;cursor:pointer}
+#krithiProfilePage .profile-save{border:1px solid #b88e62;background:#b88e62;color:#fff}
+#krithiProfilePage .profile-cancel{border:1px solid #d8cbd0;background:#fff;color:#604a58}
+#krithiProfilePage .profile-status{font:13px Arial,sans-serif;color:#64805f;margin:10px 0 0;min-height:16px}
+@media(max-width:760px){#krithiProfilePage{padding:14px}.profile-layout{grid-template-columns:1fr!important;gap:14px!important}#krithiProfilePage .profile-welcome{padding:14px}#krithiProfilePage .profile-nav{display:flex;overflow-x:auto;gap:0}#krithiProfilePage .profile-nav-group{flex:none;border:0;border-right:1px solid #f0e9ec;padding:0}#krithiProfilePage .profile-nav-heading{display:none}#krithiProfilePage .profile-nav-link{white-space:nowrap;padding:14px 16px!important;border-left:0!important;border-bottom:2px solid transparent}#krithiProfilePage .profile-nav-link.active{border-bottom-color:#bd9668}#krithiProfilePage .profile-main{padding:20px 17px}#krithiProfilePage .profile-title{font-size:27px}}
+</style>
+<section id="krithiProfilePage" aria-label="My profile">
+ <div class="profile-layout">
+  <aside class="profile-sidebar">
+   <div class="profile-welcome"><div class="profile-avatar" id="profileAvatar">K</div><div><small>Hello,</small><strong id="profileWelcomeName">Welcome</strong></div></div>
+   <nav class="profile-nav" aria-label="Account navigation">
+    <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">▣</span> My Orders</button><button type="button" class="profile-nav-link" data-profile-tab="orders">Order history</button></div>
+    <div class="profile-nav-group"><div class="profile-nav-heading"><span class="nav-symbol">♙</span> Account Settings</div><button type="button" class="profile-nav-link active" data-profile-tab="personal">Profile Information</button><button type="button" class="profile-nav-link" data-profile-tab="address">Manage Addresses</button></div>
+    <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">♡</span> Favourites</button><button type="button" class="profile-nav-link" data-profile-tab="wishlist">Wishlist</button></div>
+    <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">✧</span> Learning & Visits</button><button type="button" class="profile-nav-link" data-profile-tab="courses">My Courses</button><button type="button" class="profile-nav-link" data-profile-tab="appointments">Appointments</button></div>
+   </nav>
+  </aside>
+  <main class="profile-main">
+   <button type="button" class="profile-back" id="profileBack">← Back to website</button>
+   <h2 class="profile-title">My Profile</h2>
+   <form id="krithiProfileForm">
+    <section class="profile-card" data-profile-group="personal">
+     <div class="profile-card-head"><h3>Personal Information</h3><button type="button" class="profile-edit" data-profile-edit="personal">Edit</button></div>
+     <div class="profile-field"><label for="profileName">Full name</label><input id="profileName" name="name" type="text" placeholder="Enter your name" disabled></div>
+     <div class="profile-field"><label>Your Gender</label><div class="gender-options"><label><input type="radio" name="gender" value="Male" disabled> Male</label><label><input type="radio" name="gender" value="Female" disabled> Female</label><label><input type="radio" name="gender" value="Prefer not to say" disabled> Prefer not to say</label></div></div>
+     <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+    </section>
+    <section class="profile-card" data-profile-group="email">
+     <div class="profile-card-head"><h3>Email Address</h3><button type="button" class="profile-edit" data-profile-edit="email">Edit</button></div>
+     <div class="profile-field"><input id="profileEmail" name="email" type="email" placeholder="Enter your email address" disabled></div>
+     <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+    </section>
+    <section class="profile-card" data-profile-group="address" id="profileAddressCard">
+     <div class="profile-card-head"><h3>Address</h3><button type="button" class="profile-edit" data-profile-edit="address">Edit</button></div>
+     <div class="profile-field"><textarea id="profileAddress" name="address" placeholder="Enter your full address" disabled></textarea></div>
+     <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+    </section>
+    <section class="profile-card" data-profile-group="mobile">
+     <div class="profile-card-head"><h3>Mobile Number</h3><button type="button" class="profile-edit" data-profile-edit="mobile">Edit</button></div>
+     <div class="profile-field"><input id="profileMobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter your mobile number" disabled></div>
+     <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+    </section>
+   </form>
+   <div id="profileSectionNotice" hidden></div>
+  </main>
+ </div>
+</section>
+<section class="section artist artist-bg-attached" id="artist" aria-label="Meet the artist">
+  <div class="artist-copy">
+    <span class="artist-kicker">MEET THE ARTIST</span>
+    <h2>Made with care.<br><em>Finished with feeling.</em></h2>
+    <p>Every set is a little piece of art, shaped with patience, creativity and a love for the details. Welcome to Krithi’s little world of nail artistry.</p>
+    <a class="artist-cta" href="https://www.instagram.com/nails.by.krithi/" target="_blank" rel="noopener">FOLLOW THE STUDIO <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="artist-art artist-character-overlay"><img src="./assets/image-6e1ce17e9772.webp" alt="Krithi illustrated in the studio"></div>
+</section>
+
+
+<section class="section customer-reviews" id="reviews" aria-label="Customer reviews">
+  <div class="reviews-heading">
+    <div class="eyebrow">Kind words, happy hearts</div>
+    <h2>Loved by our <em>customers.</em></h2>
+    <p>Every little detail matters. Here are a few words from customers who chose Nails by Krithi.</p>
+  </div>
+  <div class="reviews-carousel" aria-roledescription="carousel" aria-label="Customer testimonials">
+    <button class="reviews-nav reviews-prev" type="button" aria-label="Previous reviews">‹</button>
+    <div class="reviews-viewport">
+      <div class="reviews-track">
+    <article class="review-card">
+      <div class="review-label">The perfect match</div>
+      <div class="review-stars" aria-label="Customer feedback">★★★★★</div>
+      <blockquote>“While wearing the nails it was perfect. The size was accurate. It was beautifully customised according to my saree shade, mam. ❤️❤️ Thank you so much for quick delivery and your effort. ❤️”</blockquote>
+      <div class="review-meta">CUSTOM DESIGN · FIT & FINISH</div>
+    </article>
+    <article class="review-card">
+      <div class="review-label">Made with patience</div>
+      <div class="review-stars" aria-label="Customer feedback">★★★★★</div>
+      <blockquote>“Customer oda ella suggestion-um pathu pathu kettu, correct-ah required-ku etha maari perfect-ah panniranga with patience, and also with reasonable cost and with best quality. Enakku personally romba pudichirukku and also I will continue shopping with you, akka. ❤️❤️ Thank you so much. ❤️❤️”</blockquote>
+      <div class="review-meta">CUSTOMER CARE · QUALITY</div>
+    </article>
+    <article class="review-card">
+      <div class="review-label">More beautiful in person</div>
+      <div class="review-stars" aria-label="Customer feedback">★★★★★</div>
+      <blockquote>“Photola paathatha vida rendume supera irukku 🥰 Naan first time intha maari YouTube paathu order pannen. Eppadi varum-nu nenachen, aana cute-ah, azhaga supera irukku. En big day-la unga kitta nails order pannathula enakku romba romba happy, sister. ❤️😍 Vera level! 😍🥰”</blockquote>
+      <div class="review-meta">SPECIAL OCCASION · DESIGN</div>
+    </article>
+    <article class="review-card">
+      <div class="review-label">A lovely first experience</div>
+      <div class="review-stars" aria-label="Customer feedback">★★★★★</div>
+      <blockquote>“Received the nails today... it was really super. 😍 This is the first time I am doing nails. I was a little worried about how the output would be, but it was so beautiful... I really loved it. ❤️ Thank you so much for your work. 😊”</blockquote>
+      <div class="review-meta">FIRST-TIME CUSTOMER · FINISH</div>
+    </article>
+    <article class="review-card">
+      <div class="review-label">Just perfect</div>
+      <div class="review-stars" aria-label="Customer feedback">★★★★★</div>
+      <blockquote>“Received the parcel, mam... very satisfied. Since it is our first time trying press-on nails, we were a little hesitant about the output. But it is just perfect. 💯 Thank you so much. 🥰”</blockquote>
+      <div class="review-meta">PRESS-ON NAILS · FIRST ORDER</div>
+    </article>
+    <article class="review-card">
+      <div class="review-label">Compliments that last</div>
+      <div class="review-stars" aria-label="Customer feedback">★★★★★</div>
+      <blockquote>“Hey Krithi! Super happy. 😍 The press-on nails got lots of compliments. Quality was really good and they stayed on long. Thanks. ❤️”</blockquote>
+      <div class="review-meta">PRESS-ON NAILS · QUALITY</div>
+    </article>
+      </div>
+    </div>
+    <button class="reviews-nav reviews-next" type="button" aria-label="Next reviews">›</button>
+  </div>
+  <div class="reviews-pagination" aria-live="polite"><span class="reviews-current">1–3</span><span class="reviews-pagination-line"></span><span class="reviews-total">of 6</span></div>
+
+</section>
+
+<section class="section process-section" id="how-it-works" aria-label="How appointments work">
+  <div class="process-heading">
+    <div class="eyebrow">How it works</div>
+    <h2>From first message to<br><em>your signature set.</em></h2>
+    <p class="intro">A simple, thoughtful process to bring your nail inspiration to life.</p>
+  </div>
+  <div class="process-steps">
+    <article class="process-step">
+      <span class="process-line"></span>
+      <div class="process-number">01 / CONNECT</div>
+      <h3>Tell us your idea</h3>
+      <p>Share your preferred style, inspiration, and the look you have in mind.</p>
+    </article>
+    <article class="process-step">
+      <span class="process-line"></span>
+      <div class="process-number">02 / CHOOSE</div>
+      <h3>Pick your design</h3>
+      <p>Explore the signature sets or discuss a custom design made just for you.</p>
+    </article>
+    <article class="process-step">
+      <span class="process-line"></span>
+      <div class="process-number">03 / CREATE</div>
+      <h3>Made with care</h3>
+      <p>Krithi brings your chosen look together with care and attention to detail.</p>
+    </article>
+    <article class="process-step">
+      <span class="process-line"></span>
+      <div class="process-number">04 / ENJOY</div>
+      <h3>Love your new set</h3>
+      <p>Get ready to wear a little piece of art that feels beautifully yours.</p>
+    </article>
+  </div>
+  <div class="process-cta">
+    <div class="eyebrow">A little something beautiful awaits</div>
+    <h2>Ready for your signature look?</h2>
+    <p>Let’s talk about your next nail set.</p>
+    <a class="cta" href="https://www.instagram.com/nails.by.krithi/" target="_blank" rel="noopener">Request an appointment ↗</a>
+  </div>
+</section>
+
+
+<section class="section contact contact-form-section" id="contact" aria-label="Contact Krithi">
+  <div class="contact-layout">
+    <div class="contact-copy">
+      <div class="eyebrow">Contact Krithi</div>
+      <h2>Let’s create<br><em>your signature set.</em></h2>
+      <p>Have a design in mind? Share your idea or reference details and Krithi can help you explore the perfect nail look.</p>
+      <div class="contact-note">
+        <span class="contact-note-mark" aria-hidden="true">✦</span>
+        <div><strong>Custom or reference design</strong><small>Tell us what you’re imagining. We’ll confirm the next steps with you.</small></div>
+      </div>
+    </div>
+    <form class="nail-enquiry-form" id="nailEnquiryForm">
+      <div class="form-field">
+        <label for="enquiryName">Your name <span>*</span></label>
+        <input id="enquiryName" name="name" type="text" placeholder="Enter your name" required>
+      </div>
+      <div class="form-field">
+        <label for="enquiryService">What do you need? <span>*</span></label>
+        <select id="enquiryService" name="service" required>
+          <option value="" selected disabled>Select a service</option>
+          <option>Custom nail design</option>
+          <option>Reference design recreation</option>
+          <option>Signature nail set</option>
+          <option>Bridal / special occasion nails</option>
+          <option>Not sure yet — need suggestions</option>
+        </select>
+      </div>
+      <div class="form-field form-field-full">
+        <label for="enquiryDetails">Design details <span>*</span></label>
+        <textarea id="enquiryDetails" name="details" rows="4" placeholder="Describe your idea, colours, preferred shape, or reference design..." required></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="cta enquiry-submit" type="submit">Prepare my enquiry <span aria-hidden="true">↗</span></button>
+        <p id="enquiryStatus" class="enquiry-status" role="status" aria-live="polite">No contact number is included. Booking contact details can be added after client confirmation.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer>NAILS BY KRITHI · KRITHI’S கைவண்ணம்</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" aria-label="Close">×</button><img id="modalImg" alt=""><h3 id="modalTitle" tabindex="-1"></h3><div class="eyebrow">Signature set · Nails by Krithi</div></div></div>
+<script>
+// Mobile navigation: retain the existing menu design and make its state accessible.
+const menuToggle=document.querySelector('.menu-toggle');
+const siteNav=document.querySelector('#siteNav');
+const siteLinks=document.querySelector('#siteLinks');
+if(menuToggle&&siteNav&&siteLinks){
+  const closeMenu=()=>{
+    siteNav.classList.remove('menu-open');
+    menuToggle.setAttribute('aria-expanded','false');
+    menuToggle.setAttribute('aria-label','Open navigation');
+    menuToggle.textContent='MENU';
+  };
+  menuToggle.addEventListener('click',()=>{
+    const isOpen=siteNav.classList.toggle('menu-open');
+    menuToggle.setAttribute('aria-expanded',String(isOpen));
+    menuToggle.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');
+    menuToggle.textContent=isOpen?'CLOSE':'MENU';
+  });
+  siteLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+}
+</script>
+<script>
+const modal=document.getElementById('modal'), modalImg=document.getElementById('modalImg'), modalTitle=document.getElementById('modalTitle');
+const modalClose=modal.querySelector('.close');
+let lastFocusedCard=null;
+document.querySelectorAll('.set-card').forEach(card=>card.addEventListener('click',()=>{
+ const img=card.querySelector('img');
+ lastFocusedCard=card;
+ modalImg.src=img.currentSrc||img.src;
+ modalImg.alt=img.alt||card.querySelector('strong').textContent;
+ modalTitle.textContent=card.querySelector('strong').textContent;
+ modal.classList.add('open');
+ document.body.style.overflow='hidden';
+ modalClose.focus();
+}));
+function closeModal(){
+ if(!modal.classList.contains('open'))return;
+ modal.classList.remove('open');
+ document.body.style.overflow='';
+ if(lastFocusedCard)lastFocusedCard.focus();
+}
+modalClose.addEventListener('click',closeModal);
+modal.addEventListener('click',event=>{if(event.target===modal)closeModal();});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')closeModal();
+ if(event.key==='Tab'&&modal.classList.contains('open')){
+   const focusable=[...modal.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')];
+   if(!focusable.length)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ }
+});
+</script>
+
+<script id="hero-scroll-direction-motion">
+(()=>{
+  const hero=document.querySelector('.hero');
+  const heroImage=hero?.querySelector(':scope > img');
+  const heroCopy=hero?.querySelector('.hero-copy');
+  if(!hero||!heroImage||!heroCopy||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let lastY=window.scrollY, ticking=false;
+  const update=()=>{
+    const y=window.scrollY;
+    const direction=y>lastY?'down':y<lastY?'up':'still';
+    lastY=y;
+    const rect=hero.getBoundingClientRect();
+    const progress=Math.max(0,Math.min(hero.offsetHeight,Math.max(0,-rect.top)));
+    const inside=Math.max(0,Math.min(1,(rect.bottom)/(window.innerHeight+hero.offsetHeight)));
+    const imageShift=progress*.105;
+    const copyShift=-progress*.075;
+    hero.style.setProperty('--hero-image-shift',imageShift.toFixed(1)+'px');
+    hero.style.setProperty('--hero-image-scale',(1+progress*.000035).toFixed(4));
+    hero.style.setProperty('--hero-copy-shift',copyShift.toFixed(1)+'px');
+    hero.style.setProperty('--hero-copy-opacity','1');
+    hero.dataset.scrollDirection=direction;
+    ticking=false;
+  };
+  const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  update();
+})();
+</script>
+
+
+<script id="signature-carousel-controller">
+(()=>{
+  const rail=document.querySelector('#collection .gallery');
+  if(!rail)return;
+  const cards=[...rail.querySelectorAll('.set-card')];
+  if(cards.length<2)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active=0, timer=null, paused=false, scrollFrame=0, pointerDown=false, startX=0, startScroll=0;
+  const centerCard=(index,behavior='smooth')=>{
+    const card=cards[(index+cards.length)%cards.length];
+    const left=card.offsetLeft-(rail.clientWidth-card.offsetWidth)/2;
+    rail.scrollTo({left,behavior});
+  };
+  const updateFocus=()=>{
+    const center=rail.getBoundingClientRect().left+rail.clientWidth/2;
+    let closest=0, distance=Infinity;
+    cards.forEach((card,i)=>{
+      const rect=card.getBoundingClientRect();
+      const d=Math.abs((rect.left+rect.width/2)-center);
+      if(d<distance){distance=d;closest=i;}
+    });
+    active=closest;
+    cards.forEach((card,i)=>{
+      card.classList.toggle('is-active',i===closest);
+      card.classList.toggle('is-near',Math.abs(i-closest)===1 ||
+        (closest===0&&i===cards.length-1) ||
+        (closest===cards.length-1&&i===0));
+    });
+  };
+  const onScroll=()=>{
+    if(scrollFrame)return;
+    scrollFrame=requestAnimationFrame(()=>{updateFocus();scrollFrame=0;});
+  };
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+  const start=()=>{
+    stop();
+    if(reduced||paused||document.hidden)return;
+    timer=setInterval(()=>{
+      if(!paused&&!document.hidden)centerCard((active+1)%cards.length);
+    },3600);
+  };
+  rail.addEventListener('scroll',onScroll,{passive:true});
+  rail.addEventListener('mouseenter',()=>{paused=true;stop();});
+  rail.addEventListener('mouseleave',()=>{paused=false;start();});
+  rail.addEventListener('focusin',()=>{paused=true;stop();});
+  rail.addEventListener('focusout',()=>{paused=false;start();});
+  rail.addEventListener('touchstart',()=>{paused=true;stop();},{passive:true});
+  rail.addEventListener('touchend',()=>{paused=false;start();},{passive:true});
+  rail.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse'){pointerDown=true;startX=event.clientX;startScroll=rail.scrollLeft;paused=true;stop();}
+  });
+  rail.addEventListener('pointermove',event=>{
+    if(pointerDown)rail.scrollLeft=startScroll-(event.clientX-startX);
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(name=>rail.addEventListener(name,()=>{
+    pointerDown=false;paused=false;start();
+  }));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+  window.addEventListener('resize',()=>centerCard(active,'auto'),{passive:true});
+  requestAnimationFrame(()=>{centerCard(0,'auto');updateFocus();start();});
+})();
+</script>
+
+
+<style id="signature-plum-hover-refinement">
+/* Slightly deeper plum glass backdrop; keep the original card and artwork untouched. */
+#collection .set-card,
+#collection .set-card.is-near,
+#collection .set-card.is-active{
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 42%,rgba(112,55,91,.10)),
+    linear-gradient(160deg,#382333 0%,#2b1928 56%,#21121f 100%) !important;
+  transition:
+    transform 1.2s cubic-bezier(.18,.78,.22,1),
+    opacity 1.05s cubic-bezier(.18,.78,.22,1),
+    filter 1.05s cubic-bezier(.18,.78,.22,1),
+    border-color .9s ease,
+    box-shadow .9s ease !important;
+}
+#collection .set-card .set-photo{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(125,77,112,.28) 0%,rgba(83,48,74,.22) 38%,rgba(43,25,40,.62) 78%),
+    linear-gradient(155deg,#493044 0%,#352132 52%,#281725 100%) !important;
+}
+/* Keep the nail artwork crisp and equally bright in every carousel position. */
+#collection .set-card,
+#collection .set-card.is-near,
+#collection .set-card.is-active{
+  opacity:1 !important;
+  filter:none !important;
+}
+#collection .set-card .set-photo img{
+  filter:none !important;
+  transition:transform 1.2s cubic-bezier(.18,.78,.22,1) !important;
+}
+#collection .set-card:hover .set-photo{
+  box-shadow:inset 0 1px 18px rgba(255,255,255,.075),0 12px 34px rgba(0,0,0,.24),0 0 20px rgba(200,143,159,.09) !important;
+}
+#collection .gallery{scroll-behavior:smooth !important}
+@media(prefers-reduced-motion:reduce){
+  #collection .set-card,#collection .set-card.is-near,#collection .set-card.is-active,
+  #collection .set-card .set-photo img{transition:none !important}
+}
+</style>
+<script id="signature-carousel-hover-focus">
+(()=>{
+  const rail=document.querySelector('#collection .gallery');
+  if(!rail || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const cards=[...rail.querySelectorAll('.set-card')];
+  if(!cards.length) return;
+  let hoverTimer=null;
+  cards.forEach((card,index)=>{
+    card.addEventListener('pointerenter',()=>{
+      window.clearTimeout(hoverTimer);
+      // Require a deliberate pause over a card; passing across the gallery won't trigger it.
+      hoverTimer=window.setTimeout(()=>{
+        if(!card.matches(':hover')) return;
+        const left=card.offsetLeft-(rail.clientWidth-card.offsetWidth)/2;
+        rail.scrollTo({left,behavior:'smooth'});
+      },320);
+    });
+    card.addEventListener('pointerleave',()=>window.clearTimeout(hoverTimer));
+  });
+})();
+</script>
+
+<style id="cta-gold-divider-scroll-refinement">
+/* Keep the hero CTA crisp regardless of scroll/reveal effects. */
+.hero-copy .cta,
+.hero-copy .cta:link,
+.hero-copy .cta:visited {
+  opacity:1 !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  color:#2a1422 !important;
+  text-shadow:none !important;
+  font-weight:700 !important;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  box-shadow:0 5px 18px rgba(8,3,8,.16), inset 0 1px 0 rgba(255,255,255,.48);
+}
+.hero-copy .cta span { opacity:1 !important; filter:none !important; }
+.hero-copy .cta:hover { transform:translate3d(0,-3px,0); }
+
+/* Fine champagne dividers separate the major content sections. */
+#collection,
+#artist,
+#contact {
+  position:relative;
+  border-top:0 !important;
+}
+#collection::before,
+#artist::before,
+#contact::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:clamp(24px,8vw,120px);
+  right:clamp(24px,8vw,120px);
+  height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(221,197,155,.18) 12%,rgba(221,197,155,.82) 50%,rgba(221,197,155,.18) 88%,transparent 100%);
+  box-shadow:0 0 9px rgba(221,197,155,.16);
+}
+#artist { border-bottom:0 !important; }
+
+/* Fresh, restrained section motion: a slight depth-and-rise reveal on both scroll directions.
+   No opacity or blur is applied to text, so every heading and button stays readable. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-scroll-reveal {
+    opacity:1 !important;
+    filter:none !important;
+    transform:translate3d(0,34px,0) scale(.988) !important;
+    transform-origin:50% 50%;
+    transition:transform .95s cubic-bezier(.16,1,.3,1) !important;
+    will-change:transform;
+  }
+  .site-scroll-reveal.is-visible {
+    transform:translate3d(0,0,0) scale(1) !important;
+  }
+  .site-scroll-reveal.from-left,
+  .site-scroll-reveal.from-right {
+    transform:translate3d(0,34px,0) scale(.988) !important;
+  }
+  .site-scroll-reveal.from-left.is-visible,
+  .site-scroll-reveal.from-right.is-visible {
+    transform:translate3d(0,0,0) scale(1) !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-copy .cta { transition:none !important; }
+  #collection::before,#artist::before,#contact::before { box-shadow:none; }
+}
+</style>
+
+
+<style id="pixelcraft-style-scroll-motion">
+/* PixelCraft-inspired reveal: gentle lift, slight scale and stagger; text stays crisp. */
+@media (prefers-reduced-motion: no-preference) {
+  .pc-scroll-reveal {
+    opacity:1 !important;
+    filter:none !important;
+    transform:translate3d(0,34px,0) scale(.985);
+    transition:transform .8s cubic-bezier(.2,.7,.2,1);
+    transition-delay:var(--pc-reveal-delay,0ms);
+    will-change:transform;
+  }
+  .pc-scroll-reveal.pc-from-left { transform:translate3d(-38px,12px,0) scale(.99); }
+  .pc-scroll-reveal.pc-from-right { transform:translate3d(38px,12px,0) scale(.99); }
+  .pc-scroll-reveal.pc-zoom { transform:translate3d(0,18px,0) scale(.94); }
+  .pc-scroll-reveal.pc-visible { transform:translate3d(0,0,0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-scroll-reveal { opacity:1 !important; transform:none !important; filter:none !important; transition:none !important; will-change:auto; }
+}
+
+/* Hero callback CTA: champagne and plum, consistent with the studio palette. */
+.hero-copy .callback-cta {
+  min-height:54px; padding:15px 27px; gap:12px;
+  background:linear-gradient(105deg,#f3d5bd 0%,#e8c3a9 55%,#d9b18f 100%);
+  color:#281321 !important; border:1px solid rgba(255,232,211,.58);
+  box-shadow:0 7px 22px rgba(8,3,8,.22),inset 0 1px 0 rgba(255,255,255,.62);
+  letter-spacing:.105em; opacity:1 !important; filter:none !important;
+}
+.hero-copy .callback-cta .callback-icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; border-radius:50%;
+  background:rgba(75,35,55,.10); color:#4a2639;
+  font:600 15px/1 Arial,sans-serif; letter-spacing:0;
+}
+.hero-copy .callback-cta:hover {
+  background:linear-gradient(105deg,#f8dfcb 0%,#edc9b1 55%,#e2b995 100%);
+  box-shadow:0 10px 28px rgba(8,3,8,.28),inset 0 1px 0 rgba(255,255,255,.72);
+}
+@media(max-width:640px){.hero-copy .callback-cta{min-height:50px;padding:13px 21px;}}
+</style>
+
+<script id="pixelcraft-scroll-replay-init">
+(()=>{
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups=[
+    ['.hero-copy','pc-from-left'],
+    ['.hero-art, .hero-visual, .hero-portrait','pc-from-right'],
+    ['#collection > .eyebrow, #collection > h2, #collection > .intro','pc-from-left'],
+    ['#collection .set-card, #collection .gallery-card','pc-zoom'],
+    ['#artist .artist-copy','pc-from-left'],
+    ['#artist .artist-art','pc-from-right'],
+    ['#reviews .reviews-heading','pc-from-left'],
+    ['#reviews .review-card','pc-zoom'],
+    ['#how-it-works .process-heading','pc-from-left'],
+    ['#how-it-works .process-step','pc-zoom'],
+    ['#how-it-works .process-cta','pc-zoom'],
+    ['#contact .contact-copy','pc-from-left'],
+    ['#contact .nail-enquiry-form','pc-from-right'],
+    ['footer','pc-zoom']
+  ];
+  const targets=[];
+  groups.forEach(([selector,motion])=>{
+    document.querySelectorAll(selector).forEach((el)=>{
+      if(el.closest('#modal')||targets.includes(el))return;
+      el.classList.add('pc-scroll-reveal',motion);
+      const siblings=[...el.parentElement.children].filter(node=>node.matches(selector));
+      const index=Math.max(0,siblings.indexOf(el));
+      el.style.setProperty('--pc-reveal-delay',Math.min(index*110,440)+'ms');
+      targets.push(el);
+    });
+  });
+  if(reduce||!('IntersectionObserver'in window)){
+    targets.forEach(el=>el.classList.add('pc-visible'));
+    return;
+  }
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting)entry.target.classList.add('pc-visible');
+      else entry.target.classList.remove('pc-visible');
+    });
+  },{threshold:.12,rootMargin:'0px 0px -45px 0px'});
+  targets.forEach(el=>observer.observe(el));
+})();
+</script>
+
+
+
+<style id="hero-clarity-final-fix">
+/* Hero content remains fully legible; motion is positional only. */
+.hero:after{
+  background:linear-gradient(90deg,rgba(27,12,25,.30) 0%,rgba(27,12,25,.10) 48%,transparent 72%),
+             linear-gradient(0deg,rgba(33,15,27,.22) 0%,transparent 35%) !important;
+}
+.hero-copy,
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy .subbrand,
+.hero-copy .lead,
+.hero-copy .cta{
+  opacity:1 !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+  text-shadow:none;
+}
+.hero-copy{will-change:transform !important;}
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy .subbrand,
+.hero-copy .lead,
+.hero-copy .cta{
+  animation-name:heroTextPositionOnly !important;
+  animation-fill-mode:both !important;
+}
+@keyframes heroTextPositionOnly{
+  from{opacity:1;transform:translate3d(0,10px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.hero-copy .cta,
+.hero-copy .cta:link,
+.hero-copy .cta:visited{
+  min-height:54px !important;
+  padding:15px 28px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:12px !important;
+  border:1px solid rgba(255,232,211,.72) !important;
+  border-radius:999px !important;
+  background:linear-gradient(105deg,#f8e2d1 0%,#f1d1bb 52%,#e8bea3 100%) !important;
+  color:#2b1724 !important;
+  font:700 12px/1.2 Arial,sans-serif !important;
+  letter-spacing:.12em !important;
+  text-shadow:none !important;
+  opacity:1 !important;
+  filter:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  box-shadow:0 6px 20px rgba(8,3,8,.18),inset 0 1px 0 rgba(255,255,255,.78) !important;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.hero-copy .cta:hover{transform:translate3d(0,-2px,0) !important;}
+@media(max-width:640px){
+ .hero-copy .cta{min-height:50px !important;padding:13px 22px !important;font-size:11px !important;}
+ .hero-copy .lead{color:#f0dfe5 !important;}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-copy,.hero-copy *{animation:none !important;transition:none !important;}
+}
+</style>
+
+
+<script id="nails-enquiry-form-behavior">
+(function(){
+  const form=document.getElementById('nailEnquiryForm');
+  if(!form)return;
+  const status=document.getElementById('enquiryStatus');
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    const data=new FormData(form);
+    const message=[
+      "Nails by Krithi — Enquiry",
+      "Name: "+data.get('name'),
+      "Service: "+data.get('service'),
+      "Design details: "+data.get('details')
+    ].join("\\n");
+    try{
+      await navigator.clipboard.writeText(message);
+      status.textContent="Your enquiry details have been copied. They can be shared once the contact method is confirmed.";
+    }catch(error){
+      status.textContent="Your details are ready. Please select and copy them after the contact method is confirmed.";
+    }
+  });
+})();
+</script>
+
+
+
+<script id="nails-reviews-carousel-behavior">
+(()=>{
+ const root=document.querySelector('#reviews .reviews-carousel');
+ if(!root)return;
+ const track=root.querySelector('.reviews-track');
+ const cards=[...track.querySelectorAll('.review-card')];
+ const prev=root.querySelector('.reviews-prev');
+ const next=root.querySelector('.reviews-next');
+ const viewport=root.querySelector('.reviews-viewport');
+ let index=0,perView=3;
+ const getPerView=()=>window.matchMedia('(max-width:600px)').matches?1:window.matchMedia('(max-width:900px)').matches?2:3;
+ function update(){
+   perView=getPerView();
+   const available=viewport.clientWidth;
+   const gap=parseFloat(getComputedStyle(track).gap)||0;
+   const cardWidth=Math.max(160,(available-gap*(perView-1))/perView);
+   cards.forEach(card=>{card.style.flex=`0 0 ${cardWidth}px`;card.style.width=`${cardWidth}px`;});
+   const max=Math.max(0,cards.length-perView);
+   index=Math.min(index,max);
+   const step=cardWidth+gap;
+   track.style.transform=`translate3d(${-index*step}px,0,0)`;
+   prev.disabled=index===0;
+   next.disabled=index>=max;
+ }
+ prev.addEventListener('click',()=>{index=Math.max(0,index-1);update()});
+ next.addEventListener('click',()=>{index=Math.min(cards.length-perView,index+1);update()});
+ window.addEventListener('resize',update,{passive:true});
+ let startX=0;
+ viewport.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});
+ viewport.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].clientX-startX;
+   if(Math.abs(dx)>45){index=Math.max(0,Math.min(cards.length-perView,index+(dx<0?1:-1)));update()}
+ },{passive:true});
+ if('ResizeObserver' in window){new ResizeObserver(()=>update()).observe(viewport)}
+ requestAnimationFrame(update);
+})();
+</script>
+
+
+
+<style id="mobile-motion-effects-fix">
+/* Mobile motion fix: restore the character float removed by the old mobile override. */
+@media(max-width:650px){
+  .hero>img{
+    animation:mobileCharacterFloat 6s ease-in-out 1.2s infinite !important;
+    will-change:translate;
+  }
+  .meteor-field{display:block!important;z-index:3!important;overflow:hidden!important}
+  .meteor-field i{display:block!important;height:58px!important;animation:meteorFall var(--md) linear var(--delay) infinite!important}
+  .meteor-field i:nth-child(3),.meteor-field i:nth-child(5){display:block!important}
+  .artist-character-overlay img{
+    animation:mobileCharacterFloat 7s ease-in-out infinite!important;
+    will-change:translate;
+  }
+}
+@keyframes mobileCharacterFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -9px}
+}
+</style>
+
+
+<style id="krithi-account-cart-preview">
+.site-links{gap:clamp(14px,2.2vw,32px)!important}
+.account-wrap{position:relative}
+.account-trigger,.cart-trigger{display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(246,220,211,.55);border-radius:999px;padding:13px 20px;background:linear-gradient(110deg,#f2c9bd,#f6ded5);color:#2b1724;font:700 14px Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.account-trigger:hover,.cart-trigger:hover{filter:brightness(1.06)}
+.account-menu{position:absolute;right:0;top:calc(100% + 12px);width:320px;padding:13px 15px;background:#2b1727!important;border:1px solid #9a7888;border-radius:15px;box-shadow:0 18px 45px #08030888;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;isolation:isolate;z-index:9999}
+.account-menu[hidden]{display:none}
+.account-menu .menu-top{display:flex;justify-content:space-between;align-items:center;padding:8px 9px 15px;margin-bottom:3px;border-bottom:1px solid #68495b;color:#f6e9e5;font:15px Arial,sans-serif}
+.account-menu .menu-top button{border:0;background:none;color:#e7bd91;font:700 15px Arial,sans-serif;cursor:pointer;padding:0}
+.account-menu a,.account-menu button.menu-item{display:flex;width:100%;min-height:53px;align-items:center;gap:17px;padding:11px 9px;border:0;border-radius:8px;background:transparent;color:#f6e9e5;text-decoration:none;text-align:left;font:15px Arial,sans-serif;cursor:pointer}
+.account-menu .menu-icon{width:22px;height:22px;flex:none;display:grid;place-items:center;color:#e7bd91}
+.account-menu .menu-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.account-menu a:hover,.account-menu button.menu-item:hover{background:#ffffff0c}
+.account-menu a,.account-menu a span,.account-menu .menu-top span{font-weight:400!important;text-transform:none!important;letter-spacing:normal!important}
+.account-menu .menu-separator{height:1px;background:#68495b;margin:7px 4px}
+.account-menu .menu-note{padding:13px 12px;color:#e8cbd6;font:13px/1.55 Arial,sans-serif}
+.cart-trigger{background:transparent;color:#f6e9e5;border-color:transparent;padding:12px 8px;font-size:15px}
+.cart-trigger b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#e8b2bb;color:#291523;font-size:11px}
+.preview-modal{position:fixed;inset:0;z-index:2000;background:#100810dd;display:none;align-items:center;justify-content:center;padding:18px}
+.preview-modal.open{display:flex}
+.preview-panel{width:min(440px,100%);padding:28px;background:#2b1727;border:1px solid #9a7888;border-radius:18px;box-shadow:0 25px 80px #0009;position:relative}
+.preview-panel h3{font:normal 27px Georgia,serif;margin:0 0 8px;color:#f6e9e5}
+.preview-panel p{color:#d8becb;font:14px/1.6 Arial,sans-serif}
+.preview-panel label{display:block;margin:15px 0 7px;color:#f0dfe5;font:12px Arial,sans-serif}
+.preview-panel input{width:100%;padding:13px 14px;border-radius:9px;border:1px solid #9a7888;background:#1d101b;color:#fff;font:15px Arial,sans-serif}
+.preview-panel .preview-primary{width:100%;padding:14px;border:0;border-radius:999px;margin-top:16px;background:linear-gradient(100deg,#f2c9bd,#f6ded5);color:#291523;font-weight:700;cursor:pointer}
+.preview-panel .preview-close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+.preview-hint{font-size:12px!important;color:#d4b3c3!important}
+@media(max-width:650px){.site-links{align-items:stretch!important}.account-wrap{width:100%}.account-trigger,.cart-trigger{width:100%;justify-content:center}.account-menu{left:0;right:0;width:100%}.cart-trigger{justify-content:flex-start}.site-links{padding-top:12px!important}}
+</style>
+<div class="preview-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="preview-panel"><button class="preview-close" type="button" data-close-modal aria-label="Close">×</button>
+  <h3 id="authTitle">Welcome to Nails by Krithi</h3><p id="authDescription">Sign in or create an account using your mobile number.</p>
+  <form id="previewAuthForm"><label for="previewPhone">Mobile number</label><input id="previewPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required><div id="otpArea" hidden><label for="previewOtp">Demo OTP</label><input id="previewOtp" inputmode="numeric" maxlength="6" placeholder="Enter 123456"></div><button class="preview-primary" id="authSubmit" type="submit">Continue</button></form>
+  <p class="preview-hint" id="authHint">Preview mode: no SMS is sent. Use demo OTP 123456.</p>
+ </div>
+</div>
+<div class="preview-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+ <div class="preview-panel"><button class="preview-close" type="button" data-close-modal aria-label="Close">×</button><h3 id="cartTitle">Your Cart</h3><p>Your cart is currently empty.</p><button class="preview-primary" type="button" data-close-modal>Continue browsing</button></div>
+</div>
+<script id="krithi-navigation-preview-behavior">
+(()=>{const $=id=>document.getElementById(id),nav=$('siteNav'),trigger=$('accountTrigger'),menu=$('accountMenu'),auth=$('authModal'),cart=$('cartModal'),form=$('previewAuthForm');let stage=0,phone='';
+function showModal(el){el.classList.add('open')}function closeModal(el){el.classList.remove('open')}
+function icon(path){return '<span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+path+'</svg></span>'}
+function renderMenu(){const signedIn=sessionStorage.getItem('krithiPreviewSignedIn')==='yes';$('accountTriggerLabel').textContent=signedIn?'My Account':'Sign In / Sign Up';const items=[
+['My Profile','#account','<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.1 3.1-4.7 6.5-4.7s5.7 1.6 6.5 4.7"/><circle cx="12" cy="12" r="9.2"/>'],
+['My Orders','#orders','<path d="M6 3.8h9l4 4V20H6z"/><path d="M15 3.8V8h4M9 12h7M9 16h7"/>'],
+['Wishlist','#wishlist','<path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/>'],
+['My Courses','#courses','<path d="m3 8 9-4 9 4-9 4zM6 10v6c3.8 2.8 8.2 2.8 12 0v-6M21 8v7"/>'],
+['Appointments','#appointments','<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17h6"/>'],
+['Contact','#contact','<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>']
+];const selected=sessionStorage.getItem('krithiPreviewSelectedSection')||'';menu.innerHTML='<div class="menu-top"><span>'+(signedIn?'Welcome back':'New customer?')+'</span><button type="button" id="previewSignUp">'+(signedIn?'My Account':'Sign Up')+'</button></div>'+items.map(([label,href,path])=>'<a href="'+href+'" data-account-section="'+label+'" class="'+(selected===label?'is-selected':'')+'">'+icon(path)+'<span class="menu-label">'+label+'</span></a>').join('')+(signedIn?'<div class="menu-separator"></div><button class="menu-item" id="previewSignOut">'+icon('<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>')+'<span>Sign Out</span></button>':'');}
+function openAuth(section){stage=0;form.reset();$('otpArea').hidden=true;$('authSubmit').textContent='Continue';$('authTitle').textContent='Welcome to Nails by Krithi';$('authDescription').textContent=section?'Please sign in or create an account to access '+section+'.':'Sign in or create an account using your mobile number.';$('authHint').textContent='Preview mode: no SMS is sent. Use demo OTP 123456.';showModal(auth);menu.hidden=true;}
+renderMenu();trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));});
+menu.addEventListener('click',e=>{const link=e.target.closest('[data-account-section]');if(link){sessionStorage.setItem('krithiPreviewSelectedSection',link.dataset.accountSection);menu.querySelectorAll('[data-account-section]').forEach(item=>item.classList.toggle('is-selected',item===link));if(sessionStorage.getItem('krithiPreviewSignedIn')!=='yes'){e.preventDefault();openAuth(link.dataset.accountSection);}else{menu.hidden=true;if(link.dataset.accountSection==='My Profile'){e.preventDefault();window.krithiOpenProfile?.();}}}if(e.target.closest('#previewSignUp')){openAuth('your Nails by Krithi account');}if(e.target.closest('#previewSignOut')){sessionStorage.removeItem('krithiPreviewSignedIn');sessionStorage.removeItem('krithiPreviewSelectedSection');renderMenu();menu.hidden=true;}});
+
+$('cartTrigger').addEventListener('click',()=>showModal(cart));
+document.querySelectorAll('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{closeModal(auth);closeModal(cart)}));
+[auth,cart].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
+form.addEventListener('submit',e=>{e.preventDefault();if(stage===0){phone=$('previewPhone').value;stage=1;$('otpArea').hidden=false;$('authSubmit').textContent='Verify OTP';$('authHint').textContent='Demo OTP: 123456 (no real SMS sent).';}else if($('previewOtp').value==='123456'){sessionStorage.setItem('krithiPreviewSignedIn','yes');sessionStorage.setItem('krithiPreviewPhone',phone);renderMenu();closeModal(auth);trigger.setAttribute('aria-expanded','false');}else{$('authHint').textContent='Incorrect demo OTP. Please enter 123456.';}});
+const menuBtn=nav.querySelector('.menu-toggle');if(menuBtn)menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('menu-open');menuBtn.setAttribute('aria-expanded',String(open));});
+document.addEventListener('click',e=>{if(!e.target.closest('.account-wrap')){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<style id="account-menu-solid-override">
+/* Keep the account panel fully opaque even inside the mobile glass navigation. */
+#accountMenu,
+.site-nav #accountMenu,
+.site-nav.menu-open #accountMenu,
+.account-wrap #accountMenu{
+  background:rgb(43,23,39)!important;
+  background-color:rgb(43,23,39)!important;
+  background-image:none!important;
+  opacity:1!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  isolation:isolate!important;
+  z-index:2147483000!important;
+}
+#accountMenu::before,#accountMenu::after{content:none!important;display:none!important}
+#accountMenu *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style id="hide-nav-glass-while-account-open">
+/* Prevent the floating navigation glass capsule from showing beside the account panel. */
+body.account-dropdown-open .liquid-cursor,
+body.account-dropdown-open .site-links .liquid-cursor{display:none!important;opacity:0!important;visibility:hidden!important}
+body.account-dropdown-open .site-links a:not(.book-link)::before,
+body.account-dropdown-open .site-links a:not(.book-link)::after{opacity:0!important;visibility:hidden!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.account-dropdown-open .site-links a:not(.book-link){background:transparent!important;box-shadow:none!important}
+</style>
+<script id="account-dropdown-glass-state">
+(()=>{const menu=document.getElementById('accountMenu');if(!menu)return;const sync=()=>document.body.classList.toggle('account-dropdown-open',!menu.hidden);new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','class','style']});sync();})();
+</script>
+<style id="hide-actual-nav-glass-cursor">
+body.account-dropdown-open .site-links .nav-glass-cursor,
+body.account-dropdown-open .site-links .nav-glass-cursor::before{
+  display:none!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  transition:none!important;
+}
+</style>
+<style id="account-dropdown-content-motion">
+/* Elegant staggered reveal for account menu content */
+#accountMenu:not([hidden]) .menu-top{
+  animation:accountHeadIn .42s cubic-bezier(.2,.8,.2,1) both;
+}
+#accountMenu:not([hidden]) > a,
+#accountMenu:not([hidden]) > button.menu-item{
+  opacity:0;
+  animation:accountItemIn .48s cubic-bezier(.18,.82,.22,1) both;
+  will-change:transform,opacity;
+}
+#accountMenu:not([hidden]) > a:nth-of-type(1){animation-delay:.045s}
+#accountMenu:not([hidden]) > a:nth-of-type(2){animation-delay:.09s}
+#accountMenu:not([hidden]) > a:nth-of-type(3){animation-delay:.135s}
+#accountMenu:not([hidden]) > a:nth-of-type(4){animation-delay:.18s}
+#accountMenu:not([hidden]) > a:nth-of-type(5){animation-delay:.225s}
+#accountMenu:not([hidden]) > a:nth-of-type(6){animation-delay:.27s}
+#accountMenu:not([hidden]) > button.menu-item{animation-delay:.32s}
+#accountMenu:not([hidden]) .menu-icon{
+  transform-origin:center;
+  animation:accountIconIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+#accountMenu:not([hidden]) > a:nth-of-type(1) .menu-icon{animation-delay:.07s}
+#accountMenu:not([hidden]) > a:nth-of-type(2) .menu-icon{animation-delay:.12s}
+#accountMenu:not([hidden]) > a:nth-of-type(3) .menu-icon{animation-delay:.17s}
+#accountMenu:not([hidden]) > a:nth-of-type(4) .menu-icon{animation-delay:.22s}
+#accountMenu:not([hidden]) > a:nth-of-type(5) .menu-icon{animation-delay:.27s}
+#accountMenu:not([hidden]) > a:nth-of-type(6) .menu-icon{animation-delay:.32s}
+#accountMenu > a,#accountMenu > button.menu-item{transition:background .22s ease,transform .22s ease,padding-left .22s ease}
+#accountMenu > a:hover,#accountMenu > button.menu-item:hover{transform:translateX(3px);padding-left:13px}
+#accountMenu > a:hover .menu-icon,#accountMenu > button.menu-item:hover .menu-icon{transform:scale(1.1)}
+@keyframes accountHeadIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes accountItemIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes accountIconIn{0%{opacity:0;transform:scale(.65) rotate(-12deg)}70%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){
+ #accountMenu:not([hidden]) .menu-top,#accountMenu:not([hidden]) > a,#accountMenu:not([hidden]) > button.menu-item,#accountMenu:not([hidden]) .menu-icon{animation:none!important;opacity:1!important;transform:none!important}
+ #accountMenu > a,#accountMenu > button.menu-item{transition:none!important}
+}
+</style>
+<style id="account-menu-gold-active-line">
+#accountMenu > a{position:relative;overflow:hidden}
+#accountMenu > a > span:last-child{position:relative;display:inline-block;padding-bottom:5px}
+#accountMenu > a > span:last-child::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
+ background:linear-gradient(90deg,#b98951,#f4d79c,#b98951);
+ transform:scaleX(0);transform-origin:left center;
+ transition:transform .32s cubic-bezier(.2,.75,.25,1);
+ box-shadow:0 0 7px #e7bd9166;
+}
+#accountMenu > a.is-selected > span:last-child::after,
+#accountMenu > a:focus-visible > span:last-child::after{transform:scaleX(1)}
+#accountMenu > a.is-selected .menu-icon{color:#f4d79c}
+@media(prefers-reduced-motion:reduce){#accountMenu > a > span:last-child::after{transition:none}}
+</style>
+<style id="account-menu-gold-underline-fix">
+#accountMenu>a{overflow:visible!important}
+#accountMenu>a .menu-label{
+ position:relative!important;display:inline-block!important;
+ padding-bottom:5px!important;
+}
+#accountMenu>a .menu-label::after{
+ content:""!important;position:absolute!important;
+ left:0!important;bottom:0!important;width:100%!important;height:2px!important;
+ background:linear-gradient(90deg,#b98951,#f4d79c,#b98951)!important;
+ transform:scaleX(0)!important;transform-origin:left center!important;
+ opacity:1!important;transition:transform .3s ease!important;
+ box-shadow:0 0 6px #e7bd91!important;
+}
+#accountMenu>a:hover .menu-label::after,
+#accountMenu>a:focus-visible .menu-label::after,
+#accountMenu>a.is-selected .menu-label::after{transform:scaleX(1)!important}
+#accountMenu>a:hover .menu-icon,
+#accountMenu>a.is-selected .menu-icon{color:#f4d79c!important}
+@media(prefers-reduced-motion:reduce){#accountMenu>a .menu-label::after{transition:none!important}}
+</style>
+<style id="account-menu-gold-glow-pill">
+/* Replace the underline with a premium gold-glow active capsule */
+#accountMenu>a{
+ position:relative!important;display:flex!important;align-items:center!important;
+ border:1px solid transparent!important;border-radius:999px!important;
+ padding:12px 15px!important;margin:3px 0!important;
+ background:transparent!important;box-shadow:none!important;
+ transition:background .28s ease,border-color .28s ease,box-shadow .28s ease,transform .28s ease!important;
+}
+#accountMenu>a .menu-label{padding:0!important}
+#accountMenu>a .menu-label::after{display:none!important;content:none!important}
+#accountMenu>a::after{
+ content:"›"!important;display:block!important;margin-left:auto!important;
+ color:#e7bd91!important;font:300 29px/1 Georgia,serif!important;
+ opacity:0!important;transform:translateX(-6px)!important;
+ transition:opacity .25s ease,transform .25s ease!important;
+}
+#accountMenu>a:hover,#accountMenu>a:focus-visible,#accountMenu>a.is-selected{
+ background:linear-gradient(105deg,rgba(130,91,119,.52),rgba(73,43,67,.74))!important;
+ border-color:#d5a878!important;
+ box-shadow:inset 0 1px 0 rgba(255,239,220,.24),0 0 0 1px rgba(232,190,145,.16),0 0 16px rgba(222,174,126,.18)!important;
+ transform:translateX(2px)!important;outline:none!important;
+}
+#accountMenu>a:hover::after,#accountMenu>a:focus-visible::after,#accountMenu>a.is-selected::after{
+ opacity:1!important;transform:translateX(0)!important;
+}
+#accountMenu>a:hover .menu-icon,#accountMenu>a:focus-visible .menu-icon,#accountMenu>a.is-selected .menu-icon{
+ color:#f4d79c!important;
+}
+#accountMenu>a:hover .menu-icon svg,#accountMenu>a.is-selected .menu-icon svg{
+ filter:drop-shadow(0 0 4px rgba(244,215,156,.28));
+}
+@media(prefers-reduced-motion:reduce){
+ #accountMenu>a,#accountMenu>a::after{transition:none!important}
+}
+</style>
+<style id="krithi-profile-page-styles">
 #krithiProfilePage{position:fixed;inset:0;z-index:1800;display:none;overflow:auto;background:#f8f6f4;color:#2b1727;padding:clamp(22px,5vw,58px) max(22px,calc((100vw - 760px)/2));}
 #krithiProfilePage.open{display:block}
 #krithiProfilePage .profile-inner{max-width:760px;margin:0 auto}
