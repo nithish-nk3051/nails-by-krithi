@@ -3639,4 +3639,33 @@ window.krithiOpenProfile=open;window.krithiCloseProfile=close;
 #krithiProfilePage .profile-logout:hover{background:#f8f1f3;color:#6f4c5d}
 #krithiProfilePage .profile-logout:focus-visible{outline:2px solid #c9a16d;outline-offset:2px}
 </style>
+<style id="profile-sidebar-sticky-fit">
+/* Keep the customer sidebar stationary while the right-hand page scrolls */
+@media(min-width:761px){
+ #krithiProfilePage .profile-sidebar{
+  position:sticky!important;top:12px!important;align-self:start!important;
+  height:calc(100vh - 24px)!important;min-height:0!important;
+  display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+ #krithiProfilePage .profile-welcome{flex:none!important}
+ #krithiProfilePage .profile-nav{
+  min-height:0!important;height:100%!important;
+  display:flex!important;flex-direction:column!important;
+  overflow-y:auto!important;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#c6a27c #f7f1f3;
+ }
+ #krithiProfilePage .profile-nav-group{flex:none!important}
+ #krithiProfilePage .profile-logout-wrap{
+  position:sticky!important;bottom:0!important;margin-top:auto!important;
+  flex:none!important;background:#fff!important;z-index:2!important;
+  box-shadow:0 -5px 10px rgba(43,23,39,.035);
+ }
+}
+@media(max-width:760px){
+ #krithiProfilePage .profile-sidebar{position:static!important;height:auto!important}
+ #krithiProfilePage .profile-nav{height:auto!important;max-height:none!important;overflow:visible!important}
+ #krithiProfilePage .profile-logout-wrap{position:static!important}
+}
+</style>
 </body></html>
