@@ -2395,12 +2395,12 @@ function renderMenu(){const signedIn=sessionStorage.getItem('krithiPreviewSigned
 ];const selected=sessionStorage.getItem('krithiPreviewSelectedSection')||'';menu.innerHTML='<div class="menu-top"><span>'+(signedIn?'Welcome back':'New customer?')+'</span><button type="button" id="previewSignUp">'+(signedIn?'My Account':'Sign Up')+'</button></div>'+items.map(([label,href,path])=>'<a href="'+href+'" data-account-section="'+label+'" class="'+(selected===label?'is-selected':'')+'">'+icon(path)+'<span class="menu-label">'+label+'</span></a>').join('')+(signedIn?'<div class="menu-separator"></div><button class="menu-item" id="previewSignOut">'+icon('<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>')+'<span>Sign Out</span></button>':'');}
 function openAuth(section){stage=0;form.reset();$('otpArea').hidden=true;$('authSubmit').textContent='Continue';$('authTitle').textContent='Welcome to Nails by Krithi';$('authDescription').textContent=section?'Please sign in or create an account to access '+section+'.':'Sign in or create an account using your mobile number.';$('authHint').textContent='Preview mode: no SMS is sent. Use demo OTP 123456.';showModal(auth);menu.hidden=true;}
 renderMenu();trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));});
-menu.addEventListener('click',e=>{const link=e.target.closest('[data-account-section]');if(link){sessionStorage.setItem('krithiPreviewSelectedSection',link.dataset.accountSection);menu.querySelectorAll('[data-account-section]').forEach(item=>item.classList.toggle('is-selected',item===link));if(sessionStorage.getItem('krithiPreviewSignedIn')!=='yes'){e.preventDefault();openAuth(link.dataset.accountSection);}else{menu.hidden=true;}}if(e.target.closest('#previewSignUp')){openAuth('your Nails by Krithi account');}if(e.target.closest('#previewSignOut')){sessionStorage.removeItem('krithiPreviewSignedIn');sessionStorage.removeItem('krithiPreviewSelectedSection');renderMenu();menu.hidden=true;}});
+menu.addEventListener('click',e=>{const link=e.target.closest('[data-account-section]');if(link){sessionStorage.setItem('krithiPreviewSelectedSection',link.dataset.accountSection);menu.querySelectorAll('[data-account-section]').forEach(item=>item.classList.toggle('is-selected',item===link));if(sessionStorage.getItem('krithiPreviewSignedIn')!=='yes'){e.preventDefault();openAuth(link.dataset.accountSection);}else{menu.hidden=true;if(link.dataset.accountSection==='My Profile'){e.preventDefault();window.krithiOpenProfile?.();}}}if(e.target.closest('#previewSignUp')){openAuth('your Nails by Krithi account');}if(e.target.closest('#previewSignOut')){sessionStorage.removeItem('krithiPreviewSignedIn');sessionStorage.removeItem('krithiPreviewSelectedSection');renderMenu();menu.hidden=true;}});
 
 $('cartTrigger').addEventListener('click',()=>showModal(cart));
 document.querySelectorAll('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{closeModal(auth);closeModal(cart)}));
 [auth,cart].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
-form.addEventListener('submit',e=>{e.preventDefault();if(stage===0){phone=$('previewPhone').value;stage=1;$('otpArea').hidden=false;$('authSubmit').textContent='Verify OTP';$('authHint').textContent='Demo OTP: 123456 (no real SMS sent).';}else if($('previewOtp').value==='123456'){sessionStorage.setItem('krithiPreviewSignedIn','yes');renderMenu();closeModal(auth);trigger.setAttribute('aria-expanded','false');}else{$('authHint').textContent='Incorrect demo OTP. Please enter 123456.';}});
+form.addEventListener('submit',e=>{e.preventDefault();if(stage===0){phone=$('previewPhone').value;stage=1;$('otpArea').hidden=false;$('authSubmit').textContent='Verify OTP';$('authHint').textContent='Demo OTP: 123456 (no real SMS sent).';}else if($('previewOtp').value==='123456'){sessionStorage.setItem('krithiPreviewSignedIn','yes');sessionStorage.setItem('krithiPreviewPhone',phone);renderMenu();closeModal(auth);trigger.setAttribute('aria-expanded','false');}else{$('authHint').textContent='Incorrect demo OTP. Please enter 123456.';}});
 const menuBtn=nav.querySelector('.menu-toggle');if(menuBtn)menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('menu-open');menuBtn.setAttribute('aria-expanded',String(open));});
 document.addEventListener('click',e=>{if(!e.target.closest('.account-wrap')){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}});
 })();
@@ -2556,4 +2556,75 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
  #accountMenu>a,#accountMenu>a::after{transition:none!important}
 }
 </style>
+<style id="krithi-profile-page-styles">
+#krithiProfilePage{position:fixed;inset:0;z-index:1800;display:none;overflow:auto;background:#f8f6f4;color:#2b1727;padding:clamp(22px,5vw,58px) max(22px,calc((100vw - 760px)/2));}
+#krithiProfilePage.open{display:block}
+#krithiProfilePage .profile-inner{max-width:760px;margin:0 auto}
+#krithiProfilePage .profile-back{border:0;background:none;color:#815b70;font:500 15px Arial,sans-serif;padding:8px 0 24px;cursor:pointer}
+#krithiProfilePage .profile-title{font:normal 34px Georgia,serif;color:#2b1727;margin:0 0 28px}
+#krithiProfilePage .profile-card{background:#fff;border:1px solid #e9e1e4;border-radius:12px;padding:25px 26px;margin:0 0 18px;box-shadow:0 8px 25px #2b17270a}
+#krithiProfilePage .profile-card-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+#krithiProfilePage h3{font:600 19px Arial,sans-serif;margin:0;color:#29232a}
+#krithiProfilePage .profile-edit{border:0;background:none;color:#376fc5;font:600 15px Arial,sans-serif;cursor:pointer;padding:7px}
+#krithiProfilePage .profile-field{margin:0 0 19px}
+#krithiProfilePage .profile-field:last-child{margin-bottom:0}
+#krithiProfilePage .profile-field label{display:block;font:14px Arial,sans-serif;color:#665e64;margin-bottom:9px}
+#krithiProfilePage input,#krithiProfilePage textarea{box-sizing:border-box;width:100%;min-height:54px;padding:14px 16px;border:1px solid #ded9dc;background:#fafafa;color:#4b454a;border-radius:2px;font:15px Arial,sans-serif;outline:none}
+#krithiProfilePage input:disabled,#krithiProfilePage textarea:disabled{color:#777;background:#fafafa}
+#krithiProfilePage input:not(:disabled),#krithiProfilePage textarea:not(:disabled){border-color:#bd9668;background:#fff;box-shadow:0 0 0 2px #bd96681a}
+#krithiProfilePage textarea{min-height:90px;resize:vertical}
+#krithiProfilePage .gender-options{display:flex;gap:28px;align-items:center;padding:8px 0 2px}
+#krithiProfilePage .gender-options label{display:flex;align-items:center;gap:9px;margin:0;font-size:15px}
+#krithiProfilePage .gender-options input{width:18px;min-height:18px;height:18px;accent-color:#9b7654}
+#krithiProfilePage .profile-save-row{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#krithiProfilePage .profile-save-row[hidden]{display:none}
+#krithiProfilePage .profile-save,#krithiProfilePage .profile-cancel{border-radius:999px;padding:11px 22px;font:600 14px Arial,sans-serif;cursor:pointer}
+#krithiProfilePage .profile-save{border:1px solid #b88e62;background:#b88e62;color:#fff}
+#krithiProfilePage .profile-cancel{border:1px solid #d8cbd0;background:#fff;color:#604a58}
+#krithiProfilePage .profile-status{font:13px Arial,sans-serif;color:#64805f;margin:10px 0 0;min-height:16px}
+@media(max-width:600px){#krithiProfilePage{padding:18px 16px 34px}#krithiProfilePage .profile-title{font-size:29px;margin-bottom:20px}#krithiProfilePage .profile-card{padding:20px 17px;margin-bottom:14px}#krithiProfilePage h3{font-size:18px}}
+</style>
+<section id="krithiProfilePage" aria-label="My profile">
+ <div class="profile-inner">
+  <button type="button" class="profile-back" id="profileBack">← Back to website</button>
+  <h2 class="profile-title">My Profile</h2>
+  <form id="krithiProfileForm">
+   <section class="profile-card" data-profile-group="personal">
+    <div class="profile-card-head"><h3>Personal Information</h3><button type="button" class="profile-edit" data-profile-edit="personal">Edit</button></div>
+    <div class="profile-field"><label for="profileName">Full name</label><input id="profileName" name="name" type="text" placeholder="Enter your name" disabled></div>
+    <div class="profile-field"><label>Your Gender</label><div class="gender-options"><label><input type="radio" name="gender" value="Male" disabled> Male</label><label><input type="radio" name="gender" value="Female" disabled> Female</label><label><input type="radio" name="gender" value="Prefer not to say" disabled> Prefer not to say</label></div></div>
+    <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+   </section>
+   <section class="profile-card" data-profile-group="email">
+    <div class="profile-card-head"><h3>Email Address</h3><button type="button" class="profile-edit" data-profile-edit="email">Edit</button></div>
+    <div class="profile-field"><input id="profileEmail" name="email" type="email" placeholder="Enter your email address" disabled></div>
+    <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+   </section>
+   <section class="profile-card" data-profile-group="address">
+    <div class="profile-card-head"><h3>Address</h3><button type="button" class="profile-edit" data-profile-edit="address">Edit</button></div>
+    <div class="profile-field"><textarea id="profileAddress" name="address" placeholder="Enter your full address" disabled></textarea></div>
+    <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+   </section>
+   <section class="profile-card" data-profile-group="mobile">
+    <div class="profile-card-head"><h3>Mobile Number</h3><button type="button" class="profile-edit" data-profile-edit="mobile">Edit</button></div>
+    <div class="profile-field"><input id="profileMobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter your mobile number" disabled></div>
+    <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+   </section>
+  </form>
+ </div>
+</section>
+<script id="krithi-profile-page-behavior">
+(()=>{const page=document.getElementById('krithiProfilePage'),form=document.getElementById('krithiProfileForm');if(!page||!form)return;
+const keys=['profileName','profileEmail','profileAddress','profileMobile'];
+const read=()=>{try{return JSON.parse(localStorage.getItem('krithiCustomerProfile')||'{}')}catch{return {}}};
+function load(){const d=read();keys.forEach(id=>{const el=document.getElementById(id);el.value=d[id]||''});form.querySelectorAll('input[name="gender"]').forEach(el=>el.checked=d.gender===el.value);const phone=sessionStorage.getItem('krithiPreviewPhone');if(!document.getElementById('profileMobile').value&&phone)document.getElementById('profileMobile').value=phone;}
+function open(){load();page.classList.add('open');document.body.style.overflow='hidden';}
+function close(){page.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('profileBack').addEventListener('click',close);
+document.querySelectorAll('[data-profile-edit]').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]');card.querySelectorAll('input,textarea').forEach(el=>el.disabled=false);card.querySelector('.profile-save-row').hidden=false;card.querySelector('.profile-status').textContent='';btn.hidden=true;}));
+form.querySelectorAll('.profile-cancel').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]');load();card.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);card.querySelector('.profile-save-row').hidden=true;card.querySelector('.profile-edit').hidden=false;}));
+form.querySelectorAll('.profile-save').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]'),group=card.dataset.profileGroup,d=read();if(group==='personal'){d.profileName=document.getElementById('profileName').value.trim();d.gender=form.querySelector('input[name="gender"]:checked')?.value||'';if(!d.profileName){card.querySelector('.profile-status').textContent='Please enter your name.';return;}}if(group==='email'){const el=document.getElementById('profileEmail');if(el.value&&!el.checkValidity()){card.querySelector('.profile-status').textContent='Please enter a valid email address.';return;}d.profileEmail=el.value.trim();}if(group==='address')d.profileAddress=document.getElementById('profileAddress').value.trim();if(group==='mobile'){const el=document.getElementById('profileMobile');if(!/^[0-9]{10}$/.test(el.value.trim())){card.querySelector('.profile-status').textContent='Enter a valid 10-digit mobile number.';return;}d.profileMobile=el.value.trim();}localStorage.setItem('krithiCustomerProfile',JSON.stringify(d));card.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);card.querySelector('.profile-save-row').hidden=true;card.querySelector('.profile-edit').hidden=false;card.querySelector('.profile-status').textContent='Changes saved on this device.';}));
+window.krithiOpenProfile=open;window.krithiCloseProfile=close;
+})();
+</script>
 </body></html>
