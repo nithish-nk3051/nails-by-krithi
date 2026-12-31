@@ -2425,4 +2425,15 @@ document.addEventListener('click',e=>{if(!e.target.closest('.account-wrap')){men
 #accountMenu::before,#accountMenu::after{content:none!important;display:none!important}
 #accountMenu *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
+<style id="hide-nav-glass-while-account-open">
+/* Prevent the floating navigation glass capsule from showing beside the account panel. */
+body.account-dropdown-open .liquid-cursor,
+body.account-dropdown-open .site-links .liquid-cursor{display:none!important;opacity:0!important;visibility:hidden!important}
+body.account-dropdown-open .site-links a:not(.book-link)::before,
+body.account-dropdown-open .site-links a:not(.book-link)::after{opacity:0!important;visibility:hidden!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.account-dropdown-open .site-links a:not(.book-link){background:transparent!important;box-shadow:none!important}
+</style>
+<script id="account-dropdown-glass-state">
+(()=>{const menu=document.getElementById('accountMenu');if(!menu)return;const sync=()=>document.body.classList.toggle('account-dropdown-open',!menu.hidden);new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','class','style']});sync();})();
+</script>
 </body></html>
