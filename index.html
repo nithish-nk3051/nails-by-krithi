@@ -2354,6 +2354,7 @@ document.addEventListener('keydown',event=>{
 .account-menu .menu-icon{width:22px;height:22px;flex:none;display:grid;place-items:center;color:#e7bd91}
 .account-menu .menu-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .account-menu a:hover,.account-menu button.menu-item:hover{background:#ffffff0c}
+.account-menu a,.account-menu a span,.account-menu .menu-top span{font-weight:400!important;text-transform:none!important;letter-spacing:normal!important}
 .account-menu .menu-separator{height:1px;background:#68495b;margin:7px 4px}
 .account-menu .menu-note{padding:13px 12px;color:#e8cbd6;font:13px/1.55 Arial,sans-serif}
 .cart-trigger{background:transparent;color:#f6e9e5;border-color:transparent;padding:12px 8px;font-size:15px}
@@ -2390,8 +2391,7 @@ function renderMenu(){const signedIn=sessionStorage.getItem('krithiPreviewSigned
 ['Wishlist','#wishlist','<path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/>'],
 ['My Courses','#courses','<path d="m3 8 9-4 9 4-9 4zM6 10v6c3.8 2.8 8.2 2.8 12 0v-6M21 8v7"/>'],
 ['Appointments','#appointments','<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17h6"/>'],
-['Notifications','#notifications','<path d="M18 9a6 6 0 0 0-12 0c0 7-2 7-2 9h16s-2-2-2-9M10 21h4"/>'],
-['Customer Care','#contact','<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v5h4v-5H4ZM20 13h1v5h-4v-5h3ZM17 18c-.5 2-2 3-5 3"/>']
+['Contact','#contact','<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>']
 ];menu.innerHTML='<div class="menu-top"><span>'+(signedIn?'Welcome back':'New customer?')+'</span><button type="button" id="previewSignUp">'+(signedIn?'My Account':'Sign Up')+'</button></div>'+items.map(([label,href,path])=>'<a href="'+href+'" data-account-section="'+label+'">'+icon(path)+'<span>'+label+'</span></a>').join('')+(signedIn?'<div class="menu-separator"></div><button class="menu-item" id="previewSignOut">'+icon('<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>')+'<span>Sign Out</span></button>':'');}
 function openAuth(section){stage=0;form.reset();$('otpArea').hidden=true;$('authSubmit').textContent='Continue';$('authTitle').textContent='Welcome to Nails by Krithi';$('authDescription').textContent=section?'Please sign in or create an account to access '+section+'.':'Sign in or create an account using your mobile number.';$('authHint').textContent='Preview mode: no SMS is sent. Use demo OTP 123456.';showModal(auth);menu.hidden=true;}
 renderMenu();trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));});
