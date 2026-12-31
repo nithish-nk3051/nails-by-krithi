@@ -1604,12 +1604,12 @@ h1{font-size:clamp(38px,6vw,78px);line-height:.98;font-weight:400;margin:16px 0}
   <a class="site-brand" href="#home" aria-label="Nails by Krithi home"><img class="brand-banner" src="./assets/image-f2490b40d415.webp" alt="Nails by Krithi — Krithi’s கைவண்ணம்"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteLinks" aria-label="Open navigation">MENU</button>
   <div class="site-links" id="siteLinks">
-    <a href="#home">Home</a>
-    <a href="#collection">Work</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#artist">About</a>
-    <a href="#contact">Contact</a>
-    <a class="book-link" href="#contact">Book an appointment</a>
+    <a href="#home">Home</a><a href="#artist">About</a><a href="#contact">Contact</a>
+    <div class="account-wrap">
+      <button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false">♙ <span id="accountTriggerLabel">Sign In / Sign Up</span> <span aria-hidden="true">⌄</span></button>
+      <div class="account-menu" id="accountMenu" hidden></div>
+    </div>
+    <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Open cart">♧ <span>Cart</span><b id="cartCount">0</b></button>
   </div>
 </nav>
 <header class="hero" id="home">
@@ -2340,4 +2340,56 @@ document.addEventListener('keydown',event=>{
 }
 </style>
 
+
+<style id="krithi-account-cart-preview">
+.site-links{gap:clamp(14px,2.2vw,32px)!important}
+.account-wrap{position:relative}
+.account-trigger,.cart-trigger{display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(246,220,211,.55);border-radius:999px;padding:13px 20px;background:linear-gradient(110deg,#f2c9bd,#f6ded5);color:#2b1724;font:700 14px Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.account-trigger:hover,.cart-trigger:hover{filter:brightness(1.06)}
+.account-menu{position:absolute;right:0;top:calc(100% + 12px);width:270px;padding:9px;background:rgba(43,23,39,.98);border:1px solid #9a7888;border-radius:15px;box-shadow:0 18px 45px #08030888;backdrop-filter:blur(16px);z-index:80}
+.account-menu[hidden]{display:none}
+.account-menu a,.account-menu button{display:flex;width:100%;align-items:center;gap:14px;padding:14px 13px;border:0;border-radius:9px;background:transparent;color:#f6e9e5;text-decoration:none;text-align:left;font:14px Arial,sans-serif;cursor:pointer}
+.account-menu a:hover,.account-menu button:hover{background:#ffffff13}
+.account-menu .menu-note{padding:13px 12px;color:#e8cbd6;font:13px/1.55 Arial,sans-serif}
+.account-menu .menu-action{justify-content:center;margin:4px 0;background:linear-gradient(100deg,#f2c9bd,#f6ded5);color:#2b1724;font-weight:700}
+.account-menu .menu-secondary{justify-content:center;border:1px solid #9a7888}
+.account-menu .menu-separator{height:1px;background:#68495b;margin:6px 4px}
+.cart-trigger{background:transparent;color:#f6e9e5;border-color:transparent;padding:12px 8px;font-size:15px}
+.cart-trigger b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#e8b2bb;color:#291523;font-size:11px}
+.preview-modal{position:fixed;inset:0;z-index:2000;background:#100810dd;display:none;align-items:center;justify-content:center;padding:18px}
+.preview-modal.open{display:flex}
+.preview-panel{width:min(440px,100%);padding:28px;background:#2b1727;border:1px solid #9a7888;border-radius:18px;box-shadow:0 25px 80px #0009;position:relative}
+.preview-panel h3{font:normal 27px Georgia,serif;margin:0 0 8px;color:#f6e9e5}
+.preview-panel p{color:#d8becb;font:14px/1.6 Arial,sans-serif}
+.preview-panel label{display:block;margin:15px 0 7px;color:#f0dfe5;font:12px Arial,sans-serif}
+.preview-panel input{width:100%;padding:13px 14px;border-radius:9px;border:1px solid #9a7888;background:#1d101b;color:#fff;font:15px Arial,sans-serif}
+.preview-panel .preview-primary{width:100%;padding:14px;border:0;border-radius:999px;margin-top:16px;background:linear-gradient(100deg,#f2c9bd,#f6ded5);color:#291523;font-weight:700;cursor:pointer}
+.preview-panel .preview-close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+.preview-hint{font-size:12px!important;color:#d4b3c3!important}
+@media(max-width:650px){.site-links{align-items:stretch!important}.account-wrap{width:100%}.account-trigger,.cart-trigger{width:100%;justify-content:center}.account-menu{left:0;right:0;width:100%}.cart-trigger{justify-content:flex-start}.site-links{padding-top:12px!important}}
+</style>
+<div class="preview-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="preview-panel"><button class="preview-close" type="button" data-close-modal aria-label="Close">×</button>
+  <h3 id="authTitle">Welcome to Nails by Krithi</h3><p id="authDescription">Sign in or create an account using your mobile number.</p>
+  <form id="previewAuthForm"><label for="previewPhone">Mobile number</label><input id="previewPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required><div id="otpArea" hidden><label for="previewOtp">Demo OTP</label><input id="previewOtp" inputmode="numeric" maxlength="6" placeholder="Enter 123456"></div><button class="preview-primary" id="authSubmit" type="submit">Continue</button></form>
+  <p class="preview-hint" id="authHint">Preview mode: no SMS is sent. Use demo OTP 123456.</p>
+ </div>
+</div>
+<div class="preview-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+ <div class="preview-panel"><button class="preview-close" type="button" data-close-modal aria-label="Close">×</button><h3 id="cartTitle">Your Cart</h3><p>Your cart is currently empty.</p><button class="preview-primary" type="button" data-close-modal>Continue browsing</button></div>
+</div>
+<script id="krithi-navigation-preview-behavior">
+(()=>{const $=id=>document.getElementById(id),nav=$('siteNav'),trigger=$('accountTrigger'),menu=$('accountMenu'),auth=$('authModal'),cart=$('cartModal'),form=$('previewAuthForm');let stage=0,phone='';
+function showModal(el){el.classList.add('open')}function closeModal(el){el.classList.remove('open')}
+function renderMenu(){if(sessionStorage.getItem('krithiPreviewSignedIn')==='yes'){ $('accountTriggerLabel').textContent='My Account';menu.innerHTML='<a href="#account">♙　Your Account</a><a href="#orders">▣　Your Orders</a><a href="#courses">♧　Courses</a><a href="#appointments">▦　Appointments</a><div class="menu-separator"></div><button id="previewSignOut">↪　Sign Out</button>';}else{$('accountTriggerLabel').textContent='Sign In / Sign Up';menu.innerHTML='<div class="menu-note">Please sign in or sign up to access your account.</div><button class="menu-action" id="previewSignIn">Sign In</button><button class="menu-secondary" id="previewSignUp">Create Account</button>';} }
+renderMenu();trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));});
+menu.addEventListener('click',e=>{if(e.target.closest('#previewSignIn,#previewSignUp')){stage=0;form.reset();$('otpArea').hidden=true;$('authSubmit').textContent='Continue';$('authHint').textContent='Preview mode: no SMS is sent. Use demo OTP 123456.';showModal(auth);menu.hidden=true;}if(e.target.closest('#previewSignOut')){sessionStorage.removeItem('krithiPreviewSignedIn');renderMenu();menu.hidden=true;}});
+$('cartTrigger').addEventListener('click',()=>showModal(cart));
+document.querySelectorAll('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{closeModal(auth);closeModal(cart)}));
+[auth,cart].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
+form.addEventListener('submit',e=>{e.preventDefault();if(stage===0){phone=$('previewPhone').value;stage=1;$('otpArea').hidden=false;$('authSubmit').textContent='Verify OTP';$('authHint').textContent='Demo OTP: 123456 (no real SMS sent).';}else if($('previewOtp').value==='123456'){sessionStorage.setItem('krithiPreviewSignedIn','yes');renderMenu();closeModal(auth);trigger.setAttribute('aria-expanded','false');}else{$('authHint').textContent='Incorrect demo OTP. Please enter 123456.';}});
+const menuBtn=nav.querySelector('.menu-toggle');if(menuBtn)menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('menu-open');menuBtn.setAttribute('aria-expanded',String(open));});
+document.addEventListener('click',e=>{if(!e.target.closest('.account-wrap')){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}});
+})();
+</script>
 </body></html>
