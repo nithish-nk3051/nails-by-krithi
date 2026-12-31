@@ -2436,4 +2436,13 @@ body.account-dropdown-open .site-links a:not(.book-link){background:transparent!
 <script id="account-dropdown-glass-state">
 (()=>{const menu=document.getElementById('accountMenu');if(!menu)return;const sync=()=>document.body.classList.toggle('account-dropdown-open',!menu.hidden);new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','class','style']});sync();})();
 </script>
+<style id="hide-actual-nav-glass-cursor">
+body.account-dropdown-open .site-links .nav-glass-cursor,
+body.account-dropdown-open .site-links .nav-glass-cursor::before{
+  display:none!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  transition:none!important;
+}
+</style>
 </body></html>
