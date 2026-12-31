@@ -3668,4 +3668,36 @@ window.krithiOpenProfile=open;window.krithiCloseProfile=close;
  #krithiProfilePage .profile-logout-wrap{position:static!important}
 }
 </style>
+<style id="profile-sidebar-no-scroll-fit">
+/* Fixed, compact sidebar: no inner scrollbar; keep every item and Logout visible */
+@media(min-width:761px){
+ #krithiProfilePage .profile-sidebar{
+  position:sticky!important;top:8px!important;align-self:start!important;
+  height:calc(100vh - 16px)!important;min-height:0!important;
+  display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:8px!important;
+ }
+ #krithiProfilePage .profile-welcome{padding:12px 16px!important;min-height:76px!important}
+ #krithiProfilePage .profile-avatar{width:46px!important;height:46px!important}
+ #krithiProfilePage .profile-nav{
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;
+ }
+ #krithiProfilePage .profile-nav-group{padding:2px 0!important;flex:0 1 auto!important;min-height:0!important}
+ #krithiProfilePage .profile-nav-heading{padding:10px 16px!important;gap:10px!important;font-size:13px!important}
+ #krithiProfilePage .profile-nav-heading .nav-symbol{font-size:16px!important}
+ #krithiProfilePage .profile-nav-link{padding:8px 16px 8px 46px!important;font-size:13px!important;line-height:1.2!important}
+ #krithiProfilePage .profile-nav-link.active{padding-left:43px!important}
+ #krithiProfilePage .profile-logout-wrap{
+  position:static!important;margin-top:auto!important;padding:7px 12px!important;
+  flex:none!important;background:#fff!important;box-shadow:none!important;
+ }
+ #krithiProfilePage .profile-logout{padding:8px!important;font-size:14px!important}
+}
+@media(max-width:760px){
+ #krithiProfilePage .profile-sidebar{position:static!important;height:auto!important;display:grid!important}
+ #krithiProfilePage .profile-nav{height:auto!important;max-height:none!important;overflow:visible!important}
+ #krithiProfilePage .profile-nav-group{flex:none!important}
+ #krithiProfilePage .profile-logout-wrap{position:static!important}
+}
+</style>
 </body></html>
