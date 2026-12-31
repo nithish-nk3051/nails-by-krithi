@@ -2445,4 +2445,43 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
   transition:none!important;
 }
 </style>
+<style id="account-dropdown-content-motion">
+/* Elegant staggered reveal for account menu content */
+#accountMenu:not([hidden]) .menu-top{
+  animation:accountHeadIn .42s cubic-bezier(.2,.8,.2,1) both;
+}
+#accountMenu:not([hidden]) > a,
+#accountMenu:not([hidden]) > button.menu-item{
+  opacity:0;
+  animation:accountItemIn .48s cubic-bezier(.18,.82,.22,1) both;
+  will-change:transform,opacity;
+}
+#accountMenu:not([hidden]) > a:nth-of-type(1){animation-delay:.045s}
+#accountMenu:not([hidden]) > a:nth-of-type(2){animation-delay:.09s}
+#accountMenu:not([hidden]) > a:nth-of-type(3){animation-delay:.135s}
+#accountMenu:not([hidden]) > a:nth-of-type(4){animation-delay:.18s}
+#accountMenu:not([hidden]) > a:nth-of-type(5){animation-delay:.225s}
+#accountMenu:not([hidden]) > a:nth-of-type(6){animation-delay:.27s}
+#accountMenu:not([hidden]) > button.menu-item{animation-delay:.32s}
+#accountMenu:not([hidden]) .menu-icon{
+  transform-origin:center;
+  animation:accountIconIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+#accountMenu:not([hidden]) > a:nth-of-type(1) .menu-icon{animation-delay:.07s}
+#accountMenu:not([hidden]) > a:nth-of-type(2) .menu-icon{animation-delay:.12s}
+#accountMenu:not([hidden]) > a:nth-of-type(3) .menu-icon{animation-delay:.17s}
+#accountMenu:not([hidden]) > a:nth-of-type(4) .menu-icon{animation-delay:.22s}
+#accountMenu:not([hidden]) > a:nth-of-type(5) .menu-icon{animation-delay:.27s}
+#accountMenu:not([hidden]) > a:nth-of-type(6) .menu-icon{animation-delay:.32s}
+#accountMenu > a,#accountMenu > button.menu-item{transition:background .22s ease,transform .22s ease,padding-left .22s ease}
+#accountMenu > a:hover,#accountMenu > button.menu-item:hover{transform:translateX(3px);padding-left:13px}
+#accountMenu > a:hover .menu-icon,#accountMenu > button.menu-item:hover .menu-icon{transform:scale(1.1)}
+@keyframes accountHeadIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes accountItemIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes accountIconIn{0%{opacity:0;transform:scale(.65) rotate(-12deg)}70%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){
+ #accountMenu:not([hidden]) .menu-top,#accountMenu:not([hidden]) > a,#accountMenu:not([hidden]) > button.menu-item,#accountMenu:not([hidden]) .menu-icon{animation:none!important;opacity:1!important;transform:none!important}
+ #accountMenu > a,#accountMenu > button.menu-item{transition:none!important}
+}
+</style>
 </body></html>
