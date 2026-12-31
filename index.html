@@ -2520,4 +2520,40 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
 #accountMenu>a.is-selected .menu-icon{color:#f4d79c!important}
 @media(prefers-reduced-motion:reduce){#accountMenu>a .menu-label::after{transition:none!important}}
 </style>
+<style id="account-menu-gold-glow-pill">
+/* Replace the underline with a premium gold-glow active capsule */
+#accountMenu>a{
+ position:relative!important;display:flex!important;align-items:center!important;
+ border:1px solid transparent!important;border-radius:999px!important;
+ padding:12px 15px!important;margin:3px 0!important;
+ background:transparent!important;box-shadow:none!important;
+ transition:background .28s ease,border-color .28s ease,box-shadow .28s ease,transform .28s ease!important;
+}
+#accountMenu>a .menu-label{padding:0!important}
+#accountMenu>a .menu-label::after{display:none!important;content:none!important}
+#accountMenu>a::after{
+ content:"›"!important;display:block!important;margin-left:auto!important;
+ color:#e7bd91!important;font:300 29px/1 Georgia,serif!important;
+ opacity:0!important;transform:translateX(-6px)!important;
+ transition:opacity .25s ease,transform .25s ease!important;
+}
+#accountMenu>a:hover,#accountMenu>a:focus-visible,#accountMenu>a.is-selected{
+ background:linear-gradient(105deg,rgba(130,91,119,.52),rgba(73,43,67,.74))!important;
+ border-color:#d5a878!important;
+ box-shadow:inset 0 1px 0 rgba(255,239,220,.24),0 0 0 1px rgba(232,190,145,.16),0 0 16px rgba(222,174,126,.18)!important;
+ transform:translateX(2px)!important;outline:none!important;
+}
+#accountMenu>a:hover::after,#accountMenu>a:focus-visible::after,#accountMenu>a.is-selected::after{
+ opacity:1!important;transform:translateX(0)!important;
+}
+#accountMenu>a:hover .menu-icon,#accountMenu>a:focus-visible .menu-icon,#accountMenu>a.is-selected .menu-icon{
+ color:#f4d79c!important;
+}
+#accountMenu>a:hover .menu-icon svg,#accountMenu>a.is-selected .menu-icon svg{
+ filter:drop-shadow(0 0 4px rgba(244,215,156,.28));
+}
+@media(prefers-reduced-motion:reduce){
+ #accountMenu>a,#accountMenu>a::after{transition:none!important}
+}
+</style>
 </body></html>
