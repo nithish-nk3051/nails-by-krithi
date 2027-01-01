@@ -2627,9 +2627,20 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
      <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
     </section>
     <section class="profile-card" data-profile-group="address" id="profileAddressCard">
-     <div class="profile-card-head"><h3>Address</h3><button type="button" class="profile-edit" data-profile-edit="address">Edit</button></div>
-     <div class="profile-field"><textarea id="profileAddress" name="address" placeholder="Enter your full address" disabled></textarea></div>
-     <div class="profile-save-row" hidden><button type="button" class="profile-cancel">Cancel</button><button type="button" class="profile-save">Save changes</button></div><p class="profile-status" aria-live="polite"></p>
+     <div class="profile-card-head"><h3>Saved Addresses</h3><span class="address-count" id="addressCount">0 addresses</span></div>
+     <div id="savedAddressList" class="saved-address-list" aria-live="polite"></div>
+     <button type="button" class="address-add-button" id="addAddressButton">＋ Add a new address</button>
+     <div class="address-editor" id="addressEditor" hidden>
+      <h4 id="addressEditorTitle">Add new address</h4>
+      <div class="address-editor-grid">
+       <label>Full name<input id="addressFullName" type="text" placeholder="Enter full name"></label>
+       <label>Mobile number<input id="addressPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></label>
+       <label class="address-label-field">Address type<select id="addressLabel"><option value="Home">Home</option><option value="Work">Work</option><option value="Other">Other</option></select></label>
+       <label class="address-text-field">Full address<textarea id="addressText" rows="3" placeholder="House / Flat, Street, Area, City, State, PIN code"></textarea></label>
+      </div>
+      <div class="address-editor-actions"><button type="button" class="address-cancel-button" id="cancelAddressButton">Cancel</button><button type="button" class="address-save-button" id="saveAddressButton">Save address</button></div>
+      <p class="profile-status" id="addressEditorStatus" aria-live="polite"></p>
+     </div>
     </section>
     <section class="profile-card" data-profile-group="mobile">
      <div class="profile-card-head"><h3>Mobile Number</h3><button type="button" class="profile-edit" data-profile-edit="mobile">Edit</button></div>
@@ -3591,7 +3602,7 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
 (()=>{const page=document.getElementById('krithiProfilePage'),form=document.getElementById('krithiProfileForm');if(!page||!form)return;
 const keys=['profileName','profileEmail','profileAddress','profileMobile'];
 const read=()=>{try{return JSON.parse(localStorage.getItem('krithiCustomerProfile')||'{}')}catch{return {}}};
-function load(){const d=read();keys.forEach(id=>{const el=document.getElementById(id);el.value=d[id]||''});form.querySelectorAll('input[name="gender"]').forEach(el=>el.checked=d.gender===el.value);const phone=sessionStorage.getItem('krithiPreviewPhone');if(!document.getElementById('profileMobile').value&&phone)document.getElementById('profileMobile').value=phone;const name=d.profileName||'Welcome';document.getElementById('profileWelcomeName').textContent=name;document.getElementById('profileAvatar').textContent=name.trim().charAt(0).toUpperCase();}
+function load(){const d=read();keys.forEach(id=>{const el=document.getElementById(id);if(el)el.value=d[id]||''});form.querySelectorAll('input[name="gender"]').forEach(el=>el.checked=d.gender===el.value);const phone=sessionStorage.getItem('krithiPreviewPhone');if(!document.getElementById('profileMobile').value&&phone)document.getElementById('profileMobile').value=phone;const name=d.profileName||'Welcome';document.getElementById('profileWelcomeName').textContent=name;document.getElementById('profileAvatar').textContent=name.trim().charAt(0).toUpperCase();}
 function open(){load();page.classList.add('open');document.body.style.overflow='hidden';}
 function close(){page.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('profileBack').addEventListener('click',close);
@@ -3603,11 +3614,44 @@ document.getElementById('profileLogout').addEventListener('click',()=>{
  close();
  window.location.reload();
 });
-document.querySelectorAll('[data-profile-edit]').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]');card.querySelectorAll('input,textarea').forEach(el=>el.disabled=false);card.querySelector('.profile-save-row').hidden=false;card.querySelector('.profile-status').textContent='';btn.hidden=true;}));
+document.querySelectorAll('[data-profile-edit]:not([data-profile-edit="address"])').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]');card.querySelectorAll('input,textarea').forEach(el=>el.disabled=false);card.querySelector('.profile-save-row').hidden=false;card.querySelector('.profile-status').textContent='';btn.hidden=true;}));
 form.querySelectorAll('.profile-cancel').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]');load();card.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);card.querySelector('.profile-save-row').hidden=true;card.querySelector('.profile-edit').hidden=false;}));
 form.querySelectorAll('.profile-save').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-profile-group]'),group=card.dataset.profileGroup,d=read();if(group==='personal'){d.profileName=document.getElementById('profileName').value.trim();d.gender=form.querySelector('input[name="gender"]:checked')?.value||'';if(!d.profileName){card.querySelector('.profile-status').textContent='Please enter your name.';return;}}if(group==='email'){const el=document.getElementById('profileEmail');if(el.value&&!el.checkValidity()){card.querySelector('.profile-status').textContent='Please enter a valid email address.';return;}d.profileEmail=el.value.trim();}if(group==='address')d.profileAddress=document.getElementById('profileAddress').value.trim();if(group==='mobile'){const el=document.getElementById('profileMobile');if(!/^[0-9]{10}$/.test(el.value.trim())){card.querySelector('.profile-status').textContent='Enter a valid 10-digit mobile number.';return;}d.profileMobile=el.value.trim();}localStorage.setItem('krithiCustomerProfile',JSON.stringify(d));card.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);card.querySelector('.profile-save-row').hidden=true;card.querySelector('.profile-edit').hidden=false;card.querySelector('.profile-status').textContent='Changes saved on this device.';load();}));
-const notice=document.getElementById('profileSectionNotice');
-document.querySelectorAll('[data-profile-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-profile-tab]').forEach(x=>x.classList.toggle('active',x===btn));const tab=btn.dataset.profileTab;notice.hidden=true;if(tab==='personal'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=false);document.querySelector('.profile-title').textContent='Profile Information';}else if(tab==='address'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=x.dataset.profileGroup!=='address');document.querySelector('.profile-title').textContent='Manage Addresses';document.getElementById('profileAddressCard').scrollIntoView({behavior:'smooth',block:'start'});}else{form.hidden=true;notice.hidden=false;notice.textContent=tab==='orders'?'Your orders will appear here after you place an order.':tab==='wishlist'?'Your saved nail designs will appear here.':tab==='courses'?'Your purchased courses will appear here.':'Your appointments will appear here after booking.';notice.style.cssText='padding:26px 20px;border:1px solid #eadfe4;border-radius:10px;background:#fbf8f9;color:#735c69;font:15px/1.6 Arial,sans-serif';document.querySelector('.profile-title').textContent=btn.textContent.trim();}}));
+
+const addressStoreKey='krithiSavedAddresses';
+let editingAddressId=null;
+const addressList=document.getElementById('savedAddressList');
+const addressEditor=document.getElementById('addressEditor');
+const addressRead=()=>{try{return JSON.parse(localStorage.getItem(addressStoreKey)||'[]')}catch{return []}};
+function renderAddresses(){
+ let items=addressRead();
+ if(!items.length){const old=read().profileAddress;if(old){items=[{id:'legacy-address',name:read().profileName||'',phone:read().profileMobile||sessionStorage.getItem('krithiPreviewPhone')||'',label:'Home',address:old,isDefault:true}];localStorage.setItem(addressStoreKey,JSON.stringify(items));}}
+ document.getElementById('addressCount').textContent=items.length+' '+(items.length===1?'address':'addresses');
+ addressList.innerHTML=items.length?items.map(a=>'<article class="saved-address-card" data-address-id="'+a.id+'"><div class="saved-address-top"><strong>'+escapeAddress(a.label||'Address')+'</strong>'+(a.isDefault?'<span class="address-default-tag">Default</span>':'')+'</div><p><b>'+escapeAddress(a.name)+'</b>'+(a.phone?'<br>'+escapeAddress(a.phone):'')+'<br>'+escapeAddress(a.address)+'</p><div class="saved-address-actions"><button type="button" data-address-action="edit" data-id="'+a.id+'">Edit</button><button type="button" data-address-action="delete" data-id="'+a.id+'">Delete</button>'+(a.isDefault?'':'<button type="button" data-address-action="default" data-id="'+a.id+'">Set as default</button>')+'</div></article>').join(''):'<p class="address-empty-state">You have not saved any addresses yet. Add an address for easier appointments and deliveries.</p>';
+}
+function escapeAddress(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function resetAddressEditor(){editingAddressId=null;addressEditor.hidden=true;document.getElementById('addressEditorStatus').textContent='';['addressFullName','addressPhone','addressText'].forEach(id=>document.getElementById(id).value='');document.getElementById('addressLabel').value='Home';}
+document.getElementById('addAddressButton').addEventListener('click',()=>{resetAddressEditor();document.getElementById('addressEditorTitle').textContent='Add new address';addressEditor.hidden=false;document.getElementById('addressFullName').focus();});
+document.getElementById('cancelAddressButton').addEventListener('click',resetAddressEditor);
+document.getElementById('saveAddressButton').addEventListener('click',()=>{
+ const name=document.getElementById('addressFullName').value.trim(),phone=document.getElementById('addressPhone').value.trim(),address=document.getElementById('addressText').value.trim(),label=document.getElementById('addressLabel').value,status=document.getElementById('addressEditorStatus');
+ if(!name||!address){status.textContent='Please enter the full name and address.';return;}
+ if(phone&&!/^[0-9]{10}$/.test(phone)){status.textContent='Enter a valid 10-digit mobile number.';return;}
+ const items=addressRead(),existing=items.find(x=>x.id===editingAddressId);
+ const item={id:editingAddressId||('addr-'+Date.now()),name,phone,address,label,isDefault:existing?!!existing.isDefault:items.length===0};
+ if(existing)Object.assign(existing,item);else items.push(item);
+ localStorage.setItem(addressStoreKey,JSON.stringify(items));resetAddressEditor();renderAddresses();
+});
+addressList.addEventListener('click',e=>{
+ const b=e.target.closest('[data-address-action]');if(!b)return;
+ const items=addressRead(),idx=items.findIndex(x=>x.id===b.dataset.id);if(idx<0)return;
+ if(b.dataset.addressAction==='edit'){const a=items[idx];editingAddressId=a.id;document.getElementById('addressEditorTitle').textContent='Edit address';document.getElementById('addressFullName').value=a.name||'';document.getElementById('addressPhone').value=a.phone||'';document.getElementById('addressText').value=a.address||'';document.getElementById('addressLabel').value=a.label||'Home';addressEditor.hidden=false;document.getElementById('addressFullName').focus();}
+ if(b.dataset.addressAction==='delete'){if(!confirm('Delete this saved address?'))return;const wasDefault=items[idx].isDefault;items.splice(idx,1);if(wasDefault&&items.length)items[0].isDefault=true;localStorage.setItem(addressStoreKey,JSON.stringify(items));renderAddresses();}
+ if(b.dataset.addressAction==='default'){items.forEach((a,i)=>a.isDefault=i===idx);localStorage.setItem(addressStoreKey,JSON.stringify(items));renderAddresses();}
+});
+renderAddresses();
+\nconst notice=document.getElementById('profileSectionNotice');
+document.querySelectorAll('[data-profile-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-profile-tab]').forEach(x=>x.classList.toggle('active',x===btn));const tab=btn.dataset.profileTab;notice.hidden=true;if(tab==='personal'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=false);document.querySelector('.profile-title').textContent='Profile Information';}else if(tab==='address'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=x.dataset.profileGroup!=='address');document.querySelector('.profile-title').textContent='Manage Addresses';renderAddresses();document.getElementById('profileAddressCard').scrollIntoView({behavior:'smooth',block:'start'});}else{form.hidden=true;notice.hidden=false;notice.textContent=tab==='orders'?'Your orders will appear here after you place an order.':tab==='wishlist'?'Your saved nail designs will appear here.':tab==='courses'?'Your purchased courses will appear here.':'Your appointments will appear here after booking.';notice.style.cssText='padding:26px 20px;border:1px solid #eadfe4;border-radius:10px;background:#fbf8f9;color:#735c69;font:15px/1.6 Arial,sans-serif';document.querySelector('.profile-title').textContent=btn.textContent.trim();}}));
 window.krithiOpenProfile=open;window.krithiCloseProfile=close;
 })();
 </script>
@@ -3699,5 +3743,26 @@ window.krithiOpenProfile=open;window.krithiCloseProfile=close;
  #krithiProfilePage .profile-nav-group{flex:none!important}
  #krithiProfilePage .profile-logout-wrap{position:static!important}
 }
+</style>
+<style id="multiple-address-manager-styles">
+#profileAddressCard .address-count{font:13px Arial,sans-serif;color:#927c86}
+.saved-address-list{display:grid;gap:12px;margin:16px 0}
+.saved-address-card{border:1px solid #eadfe4;border-radius:12px;padding:16px;background:#fff}
+.saved-address-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#392431}
+.address-default-tag{font:12px Arial,sans-serif;color:#8a6841;background:#f7efe5;padding:5px 9px;border-radius:20px}
+.saved-address-card p{font:14px/1.65 Arial,sans-serif;color:#766a70;margin:10px 0 14px}
+.saved-address-actions{display:flex;flex-wrap:wrap;gap:16px}
+.saved-address-actions button{border:0;background:none;color:#8b6374;font:600 13px Arial,sans-serif;cursor:pointer;padding:4px 0}
+.address-empty-state{padding:18px;border:1px dashed #d9cbd1;border-radius:10px;color:#82747b;font:14px/1.6 Arial,sans-serif}
+.address-add-button,.address-save-button{border:1px solid #b99561;border-radius:24px;background:#2b1727;color:#f6e6d1;padding:11px 18px;font:600 14px Arial,sans-serif;cursor:pointer}
+.address-editor{margin-top:18px;padding:18px;border:1px solid #e8dce2;border-radius:12px;background:#fcf9fa}
+.address-editor h4{margin:0 0 16px;color:#392431;font:600 18px Georgia,serif}
+.address-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.address-editor-grid label{display:grid;gap:7px;color:#725d68;font:13px Arial,sans-serif}
+.address-editor-grid input,.address-editor-grid select,.address-editor-grid textarea{width:100%;box-sizing:border-box;border:1px solid #ded4d9;border-radius:7px;background:#fff;padding:12px;color:#392431;font:14px Arial,sans-serif}
+.address-label-field,.address-text-field{grid-column:1/-1}
+.address-editor-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.address-cancel-button{border:1px solid #d8cbd2;border-radius:22px;background:#fff;color:#725d68;padding:10px 16px;cursor:pointer}
+@media(max-width:600px){.address-editor-grid{grid-template-columns:1fr}.address-label-field,.address-text-field{grid-column:auto}}
 </style>
 </body></html>
