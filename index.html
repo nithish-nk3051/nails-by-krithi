@@ -3650,7 +3650,8 @@ addressList.addEventListener('click',e=>{
  if(b.dataset.addressAction==='default'){items.forEach((a,i)=>a.isDefault=i===idx);localStorage.setItem(addressStoreKey,JSON.stringify(items));renderAddresses();}
 });
 renderAddresses();
-\nconst notice=document.getElementById('profileSectionNotice');
+
+const notice=document.getElementById('profileSectionNotice');
 document.querySelectorAll('[data-profile-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-profile-tab]').forEach(x=>x.classList.toggle('active',x===btn));const tab=btn.dataset.profileTab;notice.hidden=true;if(tab==='personal'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=false);document.querySelector('.profile-title').textContent='Profile Information';}else if(tab==='address'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=x.dataset.profileGroup!=='address');document.querySelector('.profile-title').textContent='Manage Addresses';renderAddresses();document.getElementById('profileAddressCard').scrollIntoView({behavior:'smooth',block:'start'});}else{form.hidden=true;notice.hidden=false;notice.textContent=tab==='orders'?'Your orders will appear here after you place an order.':tab==='wishlist'?'Your saved nail designs will appear here.':tab==='courses'?'Your purchased courses will appear here.':'Your appointments will appear here after booking.';notice.style.cssText='padding:26px 20px;border:1px solid #eadfe4;border-radius:10px;background:#fbf8f9;color:#735c69;font:15px/1.6 Arial,sans-serif';document.querySelector('.profile-title').textContent=btn.textContent.trim();}}));
 window.krithiOpenProfile=open;window.krithiCloseProfile=close;
 })();
