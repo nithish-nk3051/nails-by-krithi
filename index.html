@@ -4487,13 +4487,10 @@ body.appointment-page-open{
 
 
 <style id="appointment-preferred-time-up-88px">
-/* Move the Preferred time heading and each time button upward by exactly 88px on desktop. */
-@media (min-width:900px){
- #appointmentStandalonePage .appointment-time-heading,
- #appointmentStandalonePage .appointment-time-slots button{
-  position:relative!important;
-  top:-88px!important;
- }
+/* Apply the offset to the actual heading and the entire time-slot group. */
+.appointment-time-heading,
+#appointmentTimeSlots{
+  transform:translateY(-88px)!important;
 }
 </style>
 
