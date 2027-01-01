@@ -4301,4 +4301,13 @@ body.appointment-page-open{
  #appointmentStandalonePage .appointment-submit{grid-area:submit!important;align-self:end!important;justify-self:stretch!important;margin:0!important;min-height:44px!important}
  #appointmentStandalonePage .appointment-form-status{grid-area:submit!important;align-self:start!important;margin:0!important}
 }
+</style><style id="appointment-calendar-overlap-fix">
+@media (min-width:900px){
+ #appointmentStandalonePage .appointment-calendar{align-self:start!important;margin-top:0!important;overflow:visible!important}
+ #appointmentStandalonePage #appointmentCalendarPopup:not([hidden]){
+  position:relative!important;top:0!important;left:auto!important;right:auto!important;
+  margin:10px 0 0!important;transform:none!important;z-index:2!important;
+ }
+ #appointmentStandalonePage .appointment-calendar-top{position:relative!important;z-index:3!important;margin-bottom:0!important}
+}
 </style></body></html>
