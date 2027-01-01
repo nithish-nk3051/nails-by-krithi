@@ -4116,4 +4116,23 @@ body.appointment-page-open{
  #appointmentStandalonePage .appointment-form-status{grid-area:submit!important;align-self:start!important;margin:0!important;font-size:10px!important}
 }
 @media (max-width:899px){#appointmentStandalonePage{height:100dvh!important;overflow-y:auto!important;padding:16px!important}#appointmentStandalonePage .appointment-standalone-inner{height:auto!important;overflow:visible!important}#appointmentStandalonePage #appointmentBookingPanel{display:block!important;max-width:100%!important;overflow:visible!important}#appointmentStandalonePage .appointment-calendar-popup[hidden]{display:none}}
-</style></body></html>
+</style>
+<style id="appointment-calendar-visibility-fix">
+/* Keep calendar surface and every date legible in the compact booking layout. */
+#appointmentStandalonePage #appointmentCalendarPopup,
+#appointmentStandalonePage .appointment-calendar-popup{background:#fff!important;background-image:none!important;color:#392633!important;opacity:1!important;filter:none!important}
+#appointmentStandalonePage .appointment-months{background:#fff!important;background-image:none!important;color:#392633!important}
+#appointmentStandalonePage .appointment-months>div{background:#fff!important;color:#392633!important}
+#appointmentStandalonePage .appt-month{background:#fff!important;color:#392633!important}
+#appointmentStandalonePage .appt-month h5{color:#392633!important;background:transparent!important;opacity:1!important}
+#appointmentStandalonePage .appt-weekdays{background:#f8eef1!important}
+#appointmentStandalonePage .appt-weekdays span{color:#806777!important;opacity:1!important}
+#appointmentStandalonePage .appt-days{background:#fff!important}
+#appointmentStandalonePage .appt-day{color:#392633!important;background:transparent!important;opacity:1!important;text-shadow:none!important}
+#appointmentStandalonePage .appt-day:not(:disabled):hover{background:#f8eef1!important;color:#321d2b!important}
+#appointmentStandalonePage .appt-day.selected{background:#321d2b!important;color:#fff!important}
+#appointmentStandalonePage .appt-day:disabled{color:#c8bdc4!important;background:transparent!important;opacity:1!important}
+#appointmentStandalonePage .appointment-months>button{background:#fff!important;color:#563849!important;border:1px solid #e5d7de!important}
+#appointmentStandalonePage .appointment-months>button:disabled{opacity:.35!important}
+</style>
+</body></html>
