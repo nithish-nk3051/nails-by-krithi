@@ -4396,4 +4396,31 @@ body.appointment-page-open{
  #appointmentStandalonePage .appointment-price-note{grid-area:price!important;align-self:end!important;margin:0!important}
 }
 </style>
+
+<style id="appointment-time-directly-under-date">
+@media (min-width:900px){
+ #appointmentStandalonePage #appointmentBookingPanel{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto auto auto!important;
+  grid-template-areas:
+   "intro intro intro"
+   "servicehead datehead details"
+   "services calendar details"
+   "services timehead details"
+   "price times submit"!important;
+  align-items:start!important;align-content:start!important;
+  row-gap:10px!important;column-gap:16px!important;
+ }
+ #appointmentStandalonePage .appointment-service-heading{grid-column:1!important;grid-row:2!important}
+ #appointmentStandalonePage .appointment-date-heading{grid-column:2!important;grid-row:2!important}
+ #appointmentStandalonePage .appointment-customer-details{grid-column:3!important;grid-row:2 / span 4!important;align-self:start!important}
+ #appointmentStandalonePage .appointment-service-list{grid-column:1!important;grid-row:3 / span 2!important;align-self:start!important;min-height:0!important;height:auto!important}
+ #appointmentStandalonePage .appointment-calendar{grid-column:2!important;grid-row:3!important;align-self:start!important;height:auto!important;min-height:0!important;margin:0!important}
+ #appointmentStandalonePage .appointment-time-heading{grid-column:2!important;grid-row:4!important;align-self:start!important;margin:0!important}
+ #appointmentStandalonePage .appointment-time-slots{grid-column:2!important;grid-row:5!important;align-self:start!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+ #appointmentStandalonePage .appointment-price-note{grid-column:1!important;grid-row:5!important;align-self:end!important;margin:0!important}
+ #appointmentStandalonePage .appointment-submit{grid-column:3!important;grid-row:6!important;align-self:start!important;margin:0!important;min-height:46px!important}
+}
+</style>
 </body></html>
