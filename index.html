@@ -3824,4 +3824,22 @@ window.krithiOpenProfile=open;window.krithiCloseProfile=close;
 .appointment-time-slots{display:flex;flex-wrap:wrap;gap:9px}.appointment-time-slots button{border:1px solid #e3d8de;background:#fff;border-radius:22px;padding:10px 15px;color:#604b55;font:13px Arial,sans-serif;cursor:pointer}.appointment-time-slots button.selected{background:#2b1727;border-color:#b99561;color:#f5e7d5}
 .appointment-customer-details{margin-top:25px}.appointment-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.appointment-fields label,.appointment-notes-label{display:grid;gap:7px;color:#75636c;font:13px Arial,sans-serif}.appointment-fields input,.appointment-notes-label textarea{box-sizing:border-box;width:100%;border:1px solid #e1d6dc;border-radius:8px;padding:12px;background:#fff;color:#392431;font:14px Arial,sans-serif}.appointment-notes-label{margin-top:14px}.appointment-price-note{margin:18px 0;padding:13px 15px;background:#faf6f3;border-left:3px solid #b99561;color:#806f76;font:12px/1.6 Arial,sans-serif}.appointment-submit{border:1px solid #b99561;border-radius:28px;background:#2b1727;color:#f7e9d8;padding:13px 22px;font:600 14px Arial,sans-serif;cursor:pointer}.appointment-form-status{color:#8b6374;font:13px/1.5 Arial,sans-serif;margin-top:12px}.appointment-form-status.success{color:#4e765c}
 @media(max-width:680px){.appointment-months>div{gap:8px}.appointment-months>button{padding:2px 9px}.appt-day{font-size:11px}.appointment-fields{grid-template-columns:1fr}.appointment-service-heading,.appointment-time-heading{align-items:flex-start;flex-direction:column}}
-</style></body></html>
+</style><script id="appointment-tab-rescue">
+document.addEventListener('click',function(event){
+ const button=event.target.closest('[data-profile-tab="appointments"]');
+ if(!button)return;
+ const page=document.getElementById('krithiProfilePage');
+ const form=document.getElementById('krithiProfileForm');
+ const notice=document.getElementById('profileSectionNotice');
+ const panel=document.getElementById('appointmentBookingPanel');
+ if(!page||!form||!panel)return;
+ event.preventDefault();
+ document.querySelectorAll('[data-profile-tab]').forEach(item=>item.classList.toggle('active',item===button));
+ form.hidden=true;
+ if(notice)notice.hidden=true;
+ panel.hidden=false;
+ const title=page.querySelector('.profile-title');
+ if(title)title.textContent='Appointments';
+});
+</script>
+</body></html>
