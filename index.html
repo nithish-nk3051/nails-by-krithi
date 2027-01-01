@@ -4197,4 +4197,64 @@ body.appointment-page-open{
 }
 </style>
 
+
+<style id="appointment-calendar-compact-correction">
+/* Compact calendar: only the month title is plum; the date grid stays white. */
+#appointmentStandalonePage #appointmentCalendarPopup{
+  display:block!important;position:relative!important;max-height:none!important;height:auto!important;
+  overflow:hidden!important;padding:0!important;border:1px solid #ead6df!important;
+  border-radius:16px!important;background:#fff!important;box-shadow:0 4px 14px rgba(55,20,39,.06)!important;
+}
+#appointmentStandalonePage #appointmentCalendarPopup[hidden]{display:none!important}
+#appointmentStandalonePage .appointment-months{
+  position:relative!important;display:block!important;padding:0!important;margin:0!important;
+  min-height:0!important;height:auto!important;background:#fff!important;color:#4b1231!important;
+}
+#appointmentStandalonePage #appointmentMonthPair{display:block!important;width:100%!important;min-width:0!important;background:#fff!important}
+#appointmentStandalonePage .appt-month{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important}
+#appointmentStandalonePage .appt-month h5{
+  display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;
+  padding:13px 52px!important;border-radius:0!important;background:#650b3d!important;color:#fff!important;
+  text-align:center!important;font:700 19px/1.25 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;
+}
+#appointmentStandalonePage .appointment-months>button{
+  position:absolute!important;z-index:2!important;top:6px!important;width:34px!important;height:34px!important;
+  display:grid!important;place-items:center!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:#fff!important;font:700 25px/1 Arial,sans-serif!important;
+  box-shadow:none!important;transform:none!important;
+}
+#appointmentStandalonePage #appointmentPrevMonth{left:8px!important}
+#appointmentStandalonePage #appointmentNextMonth{right:8px!important}
+#appointmentStandalonePage .appointment-months>button:hover:not(:disabled){background:rgba(255,255,255,.15)!important}
+#appointmentStandalonePage .appointment-months>button:disabled{opacity:.35!important}
+#appointmentStandalonePage .appt-weekdays{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2px!important;
+  margin:0!important;padding:9px 10px 5px!important;border-radius:0!important;background:#f9e3eb!important;
+}
+#appointmentStandalonePage .appt-weekdays span{
+  display:block!important;padding:0!important;text-align:center!important;color:#4b1231!important;
+  font:700 12px/1.5 Arial,Helvetica,sans-serif!important;
+}
+#appointmentStandalonePage .appt-days{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important;
+  margin:0!important;padding:7px 10px 10px!important;background:#fff!important;
+}
+#appointmentStandalonePage .appt-day{
+  display:grid!important;place-items:center!important;width:100%!important;height:38px!important;min-height:38px!important;
+  aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;
+  background:transparent!important;color:#4b1231!important;font:700 14px/1 Arial,Helvetica,sans-serif!important;
+  box-shadow:none!important;
+}
+#appointmentStandalonePage .appt-day:not(:disabled):hover{background:#f9e3eb!important;color:#650b3d!important}
+#appointmentStandalonePage .appt-day.selected{background:#850d50!important;color:#fff!important;border-radius:10px!important}
+#appointmentStandalonePage .appt-day:disabled,#appointmentStandalonePage .appt-day.past{color:#c5b9bf!important;opacity:1!important}
+#appointmentStandalonePage .appt-day.empty{visibility:hidden!important}
+@media(max-width:520px){
+ #appointmentStandalonePage .appt-month h5{font-size:17px!important;padding:12px 46px!important}
+ #appointmentStandalonePage .appt-weekdays{padding:8px 6px 4px!important}
+ #appointmentStandalonePage .appt-days{gap:2px!important;padding:6px 6px 8px!important}
+ #appointmentStandalonePage .appt-day{height:36px!important;min-height:36px!important;font-size:13px!important}
+}
+</style>
+
 </body></html>
