@@ -1609,7 +1609,7 @@ h1{font-size:clamp(38px,6vw,78px);line-height:.98;font-weight:400;margin:16px 0}
       <button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"><svg class="account-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.2 19c.7-3.2 3.1-4.9 6.8-4.9s6.1 1.7 6.8 4.9"/><path d="M19.2 3.2v3.2M17.6 4.8h3.2"/></svg><span id="accountTriggerLabel">Sign In / Sign Up</span><svg class="account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
       <div class="account-menu" id="accountMenu" hidden></div>
     </div>
-    <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Open cart">♧ <span>Cart</span><b id="cartCount">0</b></button>
+    <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Open cart"><svg class="cart-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h2.2l2.1 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4l1.6-6.2H7"/><path d="M10 19.2h.01M17.2 19.2h.01" stroke-width="2.8"/></svg><span>Cart</span><b id="cartCount">0</b></button>
   </div>
 </nav>
 <header class="hero" id="home">
@@ -3913,4 +3913,8 @@ body.appointment-page-open{
 .account-trigger-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .account-chevron{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
 .account-trigger[aria-expanded="true"] .account-chevron{transform:rotate(180deg)}
+</style><style id="modern-cart-trigger-icon">
+.cart-trigger{display:inline-flex;align-items:center;gap:9px}
+.cart-trigger-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cart-trigger #cartCount{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;padding:0 6px;border-radius:999px;font-size:12px;line-height:1;font-weight:600}
 </style></body></html>
