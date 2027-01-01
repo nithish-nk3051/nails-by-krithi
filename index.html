@@ -3937,4 +3937,50 @@ body.appointment-page-open{
 @media (max-width:899px){
  #appointmentStandalonePage .appointment-standalone-inner{width:100%;padding:20px 14px}
 }
+</style><style id="appointment-horizontal-scroll-layout">
+@media (min-width: 900px){
+  #appointmentStandalonePage{
+    position:fixed!important;inset:0!important;z-index:120!important;
+    width:100vw!important;height:100vh!important;overflow:hidden!important;
+    background:#f8f5f4!important;
+  }
+  #appointmentStandalonePage .appointment-standalone-inner{
+    box-sizing:border-box!important;width:100%!important;max-width:none!important;
+    height:100%!important;margin:0!important;padding:22px 28px 24px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  }
+  #appointmentStandalonePage .appointment-back-site{flex:0 0 auto!important;margin-bottom:14px!important}
+  #appointmentStandalonePage .appointment-booking-panel{
+    box-sizing:border-box!important;display:grid!important;
+    grid-template-columns:340px 460px 250px 390px!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+    grid-template-areas:
+      "intro intro intro intro"
+      "servicehead datehead timehead details"
+      "services calendar times details"
+      "services calendar submit submit"
+      "price price status status"!important;
+    gap:14px 22px!important;align-items:start!important;
+    width:max-content!important;min-width:100%!important;max-width:none!important;
+    flex:1 0 auto!important;margin:0!important;padding:22px 24px!important;
+    overflow:visible!important;
+  }
+  #appointmentStandalonePage .appointment-intro{grid-area:intro!important;margin:0!important}
+  #appointmentStandalonePage .appointment-service-heading{grid-area:servicehead!important;margin:0!important}
+  #appointmentStandalonePage .appointment-service-list{grid-area:services!important;display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important}
+  #appointmentStandalonePage .appointment-date-heading{grid-area:datehead!important;margin:0!important}
+  #appointmentStandalonePage .appointment-calendar{grid-area:calendar!important;min-width:0!important}
+  #appointmentStandalonePage .appointment-time-heading{grid-area:timehead!important;margin:0!important}
+  #appointmentStandalonePage .appointment-time-slots{grid-area:times!important;display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+  #appointmentStandalonePage .appointment-customer-details{grid-area:details!important;min-width:0!important;margin:0!important}
+  #appointmentStandalonePage .appointment-price-note{grid-area:price!important;margin:0!important}
+  #appointmentStandalonePage .appointment-submit{grid-area:submit!important;justify-self:start!important;align-self:end!important}
+  #appointmentStandalonePage .appointment-form-status{grid-area:status!important;margin:0!important}
+}
+@media (max-width:899px){
+  #appointmentStandalonePage{position:relative!important;height:auto!important;overflow:visible!important}
+  #appointmentStandalonePage .appointment-standalone-inner{overflow:visible!important;height:auto!important}
+  #appointmentStandalonePage .appointment-booking-panel{width:100%!important;max-width:100%!important}
+}
 </style></body></html>
