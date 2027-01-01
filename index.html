@@ -4369,4 +4369,31 @@ body.appointment-page-open{
   align-self:end!important;
  }
 }
-</style></body></html>
+</style>
+<style id="appointment-column-stack-final-fix">
+/* Keep the time controls directly under the date picker. The tall service list
+   spans the adjacent rows instead of pushing the time section downward. */
+@media (min-width:900px){
+ #appointmentStandalonePage #appointmentBookingPanel{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto auto auto!important;
+  grid-template-areas:
+   "intro intro intro"
+   "servicehead datehead details"
+   "services calendar details"
+   "services timehead details"
+   "price times submit"!important;
+  align-items:start!important;
+  column-gap:16px!important;
+  row-gap:10px!important;
+ }
+ #appointmentStandalonePage .appointment-service-list{grid-area:services!important;align-self:stretch!important}
+ #appointmentStandalonePage .appointment-calendar{grid-area:calendar!important;align-self:start!important;height:auto!important;min-height:0!important}
+ #appointmentStandalonePage .appointment-time-heading{grid-area:timehead!important;align-self:start!important;margin:2px 0 0!important}
+ #appointmentStandalonePage .appointment-time-slots{grid-area:times!important;align-self:start!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+ #appointmentStandalonePage .appointment-customer-details{grid-area:details!important;align-self:start!important}
+ #appointmentStandalonePage .appointment-submit{grid-area:submit!important;align-self:start!important;margin:0!important;min-height:46px!important}
+ #appointmentStandalonePage .appointment-price-note{grid-area:price!important;align-self:end!important;margin:0!important}
+}
+</style>
+</body></html>
