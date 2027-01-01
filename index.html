@@ -1604,7 +1604,7 @@ h1{font-size:clamp(38px,6vw,78px);line-height:.98;font-weight:400;margin:16px 0}
   <a class="site-brand" href="#home" aria-label="Nails by Krithi home"><img class="brand-banner" src="./assets/image-f2490b40d415.webp" alt="Nails by Krithi — Krithi’s கைவண்ணம்"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteLinks" aria-label="Open navigation">MENU</button>
   <div class="site-links" id="siteLinks">
-    <a href="#home">Home</a><a href="#artist">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#artist">About</a><a href="#contact">Contact</a><a href="#appointmentStandalonePage" id="bookAppointmentNav">Book Appointment</a>
     <div class="account-wrap">
       <button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false">♙ <span id="accountTriggerLabel">Sign In / Sign Up</span> <span aria-hidden="true">⌄</span></button>
       <div class="account-menu" id="accountMenu" hidden></div>
@@ -2607,7 +2607,7 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
     <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">▣</span> My Orders</button><button type="button" class="profile-nav-link" data-profile-tab="orders">Order history</button></div>
     <div class="profile-nav-group"><div class="profile-nav-heading"><span class="nav-symbol">♙</span> Account Settings</div><button type="button" class="profile-nav-link active" data-profile-tab="personal">Profile Information</button><button type="button" class="profile-nav-link" data-profile-tab="address">Manage Addresses</button></div>
     <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">♡</span> Favourites</button><button type="button" class="profile-nav-link" data-profile-tab="wishlist">Wishlist</button></div>
-    <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">✧</span> Learning & Visits</button><button type="button" class="profile-nav-link" data-profile-tab="courses">My Courses</button><button type="button" class="profile-nav-link" data-profile-tab="appointments">Appointments</button></div>
+    <div class="profile-nav-group"><button type="button" class="profile-nav-heading"><span class="nav-symbol">✧</span> Learning & Visits</button><button type="button" class="profile-nav-link" data-profile-tab="courses">My Courses</button><button type="button" class="profile-nav-link" data-profile-tab="appointments">My Appointments</button></div>
     <div class="profile-logout-wrap"><button type="button" class="profile-logout" id="profileLogout"><span aria-hidden="true">↪</span> Logout</button></div>
    </nav>
   </aside>
@@ -2649,7 +2649,13 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
     </section>
    </form>
    <div id="profileSectionNotice" hidden></div>
-   <section id="appointmentBookingPanel" class="appointment-booking-panel" hidden>
+   
+  </main>
+ </div>
+</section>
+<section id="appointmentStandalonePage" class="appointment-standalone-page" hidden>
+ <div class="appointment-standalone-inner"><button type="button" class="appointment-back-site" id="appointmentBackToSite">← Back to website</button>
+ <section id="appointmentBookingPanel" class="appointment-booking-panel">
     <div class="appointment-intro"><span class="appointment-eyebrow">A little time for you</span><h3>Book an appointment</h3><p>Choose your service, preferred date and a time. Krithi will confirm your request personally.</p></div>
     <div class="appointment-service-heading"><h4>Choose your service</h4><span>Sample prices · INR</span></div>
     <div class="appointment-service-list">
@@ -2672,7 +2678,6 @@ body.account-dropdown-open .site-links .nav-glass-cursor::before{
     <div class="appointment-price-note">The prices shown are suggested starting prices for this preview. Final pricing and availability will be confirmed by Krithi before your booking is accepted.</div>
     <button type="button" class="appointment-submit" id="appointmentSubmit">Send appointment request</button><p id="appointmentFormStatus" class="appointment-form-status" aria-live="polite"></p>
    </section>
-  </main>
  </div>
 </section>
 <section class="section artist artist-bg-attached" id="artist" aria-label="Meet the artist">
@@ -3675,7 +3680,7 @@ addressList.addEventListener('click',e=>{
 renderAddresses();
 
 const notice=document.getElementById('profileSectionNotice');
-document.querySelectorAll('[data-profile-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-profile-tab]').forEach(x=>x.classList.toggle('active',x===btn));const tab=btn.dataset.profileTab;notice.hidden=true;if(tab==='personal'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=false);document.querySelector('.profile-title').textContent='Profile Information';}else if(tab==='address'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=x.dataset.profileGroup!=='address');document.querySelector('.profile-title').textContent='Manage Addresses';renderAddresses();document.getElementById('profileAddressCard').scrollIntoView({behavior:'smooth',block:'start'});}else if(tab==='appointments'){form.hidden=true;notice.hidden=true;document.getElementById('appointmentBookingPanel').hidden=false;document.querySelector('.profile-title').textContent='Appointments';}else{form.hidden=true;notice.hidden=false;document.getElementById('appointmentBookingPanel').hidden=true;notice.textContent=tab==='orders'?'Your orders will appear here after you place an order.':tab==='wishlist'?'Your saved nail designs will appear here.':'Your purchased courses will appear here.';notice.style.cssText='padding:26px 20px;border:1px solid #eadfe4;border-radius:10px;background:#fbf8f9;color:#735c69;font:15px/1.6 Arial,sans-serif';document.querySelector('.profile-title').textContent=btn.textContent.trim();}}));
+document.querySelectorAll('[data-profile-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-profile-tab]').forEach(x=>x.classList.toggle('active',x===btn));const tab=btn.dataset.profileTab;notice.hidden=true;if(tab==='personal'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=false);document.querySelector('.profile-title').textContent='Profile Information';}else if(tab==='address'){form.hidden=false;form.querySelectorAll('[data-profile-group]').forEach(x=>x.hidden=x.dataset.profileGroup!=='address');document.querySelector('.profile-title').textContent='Manage Addresses';renderAddresses();document.getElementById('profileAddressCard').scrollIntoView({behavior:'smooth',block:'start'});}else if(tab==='appointments'){form.hidden=true;document.getElementById('appointmentBookingPanel').hidden=true;notice.hidden=false;notice.innerHTML='<div class="my-appointments-list"><h3>My Appointments</h3><div id="myAppointmentsEntries"></div></div>';renderMyAppointments();document.querySelector('.profile-title').textContent='My Appointments';}else{form.hidden=true;notice.hidden=false;document.getElementById('appointmentBookingPanel').hidden=true;notice.textContent=tab==='orders'?'Your orders will appear here after you place an order.':tab==='wishlist'?'Your saved nail designs will appear here.':'Your purchased courses will appear here.';notice.style.cssText='padding:26px 20px;border:1px solid #eadfe4;border-radius:10px;background:#fbf8f9;color:#735c69;font:15px/1.6 Arial,sans-serif';document.querySelector('.profile-title').textContent=btn.textContent.trim();}}));
 
 // Customer appointment booking preview: local request capture and two-month date picker.
 const apptToday=new Date();apptToday.setHours(0,0,0,0);
@@ -3825,21 +3830,26 @@ window.krithiOpenProfile=open;window.krithiCloseProfile=close;
 .appointment-customer-details{margin-top:25px}.appointment-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.appointment-fields label,.appointment-notes-label{display:grid;gap:7px;color:#75636c;font:13px Arial,sans-serif}.appointment-fields input,.appointment-notes-label textarea{box-sizing:border-box;width:100%;border:1px solid #e1d6dc;border-radius:8px;padding:12px;background:#fff;color:#392431;font:14px Arial,sans-serif}.appointment-notes-label{margin-top:14px}.appointment-price-note{margin:18px 0;padding:13px 15px;background:#faf6f3;border-left:3px solid #b99561;color:#806f76;font:12px/1.6 Arial,sans-serif}.appointment-submit{border:1px solid #b99561;border-radius:28px;background:#2b1727;color:#f7e9d8;padding:13px 22px;font:600 14px Arial,sans-serif;cursor:pointer}.appointment-form-status{color:#8b6374;font:13px/1.5 Arial,sans-serif;margin-top:12px}.appointment-form-status.success{color:#4e765c}
 @media(max-width:680px){.appointment-months>div{gap:8px}.appointment-months>button{padding:2px 9px}.appt-day{font-size:11px}.appointment-fields{grid-template-columns:1fr}.appointment-service-heading,.appointment-time-heading{align-items:flex-start;flex-direction:column}}
 </style><script id="appointment-tab-rescue">
+function renderMyAppointments(){
+ const host=document.getElementById('myAppointmentsEntries');if(!host)return;
+ const items=JSON.parse(localStorage.getItem('krithiAppointmentRequests')||'[]');
+ host.innerHTML=items.length?items.map(x=>'<article class="my-appointment-entry"><strong>'+x.service+'</strong><p>'+new Date(x.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+' · '+x.time+'</p><small>Request ID: '+x.id+' · '+x.status+'</small></article>').join(''):'<p class="my-appointments-empty">You have no appointment requests yet. Visit Book Appointment to make your first request.</p>';
+}
 document.addEventListener('click',function(event){
  const button=event.target.closest('[data-profile-tab="appointments"]');
- if(!button)return;
- const page=document.getElementById('krithiProfilePage');
- const form=document.getElementById('krithiProfileForm');
- const notice=document.getElementById('profileSectionNotice');
- const panel=document.getElementById('appointmentBookingPanel');
- if(!page||!form||!panel)return;
- event.preventDefault();
- document.querySelectorAll('[data-profile-tab]').forEach(item=>item.classList.toggle('active',item===button));
- form.hidden=true;
- if(notice)notice.hidden=true;
- panel.hidden=false;
- const title=page.querySelector('.profile-title');
- if(title)title.textContent='Appointments';
+ if(button){const form=document.getElementById('krithiProfileForm'),notice=document.getElementById('profileSectionNotice'),panel=document.getElementById('appointmentBookingPanel');if(!form||!panel)return;form.hidden=true;panel.hidden=true;if(notice){notice.hidden=false;notice.innerHTML='<div class="my-appointments-list"><h3>My Appointments</h3><div id="myAppointmentsEntries"></div></div>';renderMyAppointments();}document.querySelectorAll('[data-profile-tab]').forEach(x=>x.classList.toggle('active',x===button));const title=document.querySelector('#krithiProfilePage .profile-title');if(title)title.textContent='My Appointments';}
+ const book=event.target.closest('#bookAppointmentNav');if(book){event.preventDefault();document.getElementById('appointmentStandalonePage').hidden=false;document.body.classList.add('appointment-page-open');document.getElementById('appointmentStandalonePage').scrollTop=0;document.getElementById('appointmentStandalonePage').scrollIntoView({block:'start'});}
+ if(event.target.closest('#appointmentBackToSite')){document.getElementById('appointmentStandalonePage').hidden=true;document.body.classList.remove('appointment-page-open');window.scrollTo({top:0,behavior:'smooth'});}
 });
 </script>
-</body></html>
+<style id="appointment-standalone-styles">
+#appointmentStandalonePage{position:fixed;inset:0;z-index:2000;overflow:auto;background:#f8f4f2;color:#392431;padding:clamp(20px,4vw,56px)}
+#appointmentStandalonePage[hidden]{display:none!important}
+.appointment-standalone-inner{max-width:1120px;margin:0 auto}
+.appointment-back-site{border:0;background:transparent;color:#765b68;font:14px Arial,sans-serif;padding:8px 0 24px;cursor:pointer}
+#appointmentStandalonePage #appointmentBookingPanel{display:block!important;max-width:900px;margin:0 auto 50px;background:#fff;border:1px solid #e9dfe3;border-radius:18px;padding:clamp(22px,4vw,48px);box-shadow:0 18px 55px #2b172710}
+.my-appointments-list h3{font:28px Georgia,serif;margin:0 0 20px;color:#321d2b}
+.my-appointment-entry,.my-appointments-empty{padding:18px;border:1px solid #eadfe4;border-radius:12px;background:#fbf8f9;margin:10px 0;color:#624d58;font:14px/1.6 Arial,sans-serif}
+.my-appointment-entry p{margin:7px 0}.my-appointment-entry small{color:#967b88}
+@media(max-width:650px){#appointmentStandalonePage{padding:16px}#appointmentStandalonePage #appointmentBookingPanel{padding:20px 16px}}
+</style></body></html>
