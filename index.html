@@ -4270,4 +4270,35 @@ body.appointment-page-open{
 
 
 
-</body></html>
+<style id="appointment-layout-final-correction">
+@media (min-width:900px){
+ #appointmentStandalonePage{overflow:hidden!important}
+ #appointmentStandalonePage .appointment-standalone-inner{height:100%!important;min-height:0!important;overflow:hidden!important}
+ #appointmentStandalonePage #appointmentBookingPanel{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1.02fr) minmax(145px,.68fr) minmax(0,1.08fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto!important;
+  grid-template-areas:
+   "intro intro intro intro"
+   "servicehead datehead timehead details"
+   "services calendar times details"
+   "price price price submit"!important;
+  gap:10px 14px!important;
+  align-items:start!important;
+  overflow:hidden!important;
+ }
+ #appointmentStandalonePage .appointment-intro{grid-area:intro!important}
+ #appointmentStandalonePage .appointment-service-heading{grid-area:servicehead!important;display:flex!important;align-items:baseline!important;justify-content:space-between!important;align-self:end!important;margin:0!important;padding:0!important}
+ #appointmentStandalonePage .appointment-service-list{grid-area:services!important;padding:0!important;margin:0!important;min-height:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:9px!important}
+ #appointmentStandalonePage .appointment-service-card{flex:0 0 auto!important;min-height:92px!important}
+ #appointmentStandalonePage .appointment-date-heading{grid-area:datehead!important;margin:0!important;align-self:end!important}
+ #appointmentStandalonePage .appointment-calendar{grid-area:calendar!important;margin:0!important;min-height:0!important;align-self:start!important}
+ #appointmentStandalonePage .appointment-calendar-popup{display:block!important}
+ #appointmentStandalonePage .appointment-time-heading{grid-area:timehead!important;margin:0!important;align-self:end!important}
+ #appointmentStandalonePage .appointment-time-slots{grid-area:times!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-content:start!important}
+ #appointmentStandalonePage .appointment-customer-details{grid-area:details!important;margin:0!important;min-height:0!important;overflow:visible!important}
+ #appointmentStandalonePage .appointment-price-note{grid-area:price!important;align-self:end!important;margin:0!important}
+ #appointmentStandalonePage .appointment-submit{grid-area:submit!important;align-self:end!important;justify-self:stretch!important;margin:0!important;min-height:44px!important}
+ #appointmentStandalonePage .appointment-form-status{grid-area:submit!important;align-self:start!important;margin:0!important}
+}
+</style></body></html>
