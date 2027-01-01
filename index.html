@@ -3917,4 +3917,24 @@ body.appointment-page-open{
 .cart-trigger{display:inline-flex;align-items:center;gap:9px}
 .cart-trigger-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .cart-trigger #cartCount{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;padding:0 6px;border-radius:999px;font-size:12px;line-height:1;font-weight:600}
+</style><style id="appointment-horizontal-layout">
+@media (min-width: 900px){
+ #appointmentStandalonePage .appointment-standalone-inner{width:min(96vw,1600px);max-width:1600px;margin:0 auto;padding:24px 28px 30px}
+ #appointmentStandalonePage .appointment-booking-panel{display:grid;grid-template-columns:minmax(320px,.88fr) minmax(480px,1.35fr);grid-template-areas:"intro intro" "servicehead datehead" "services calendar" "services timehead" "services times" "details details" "note submit" "status status";column-gap:26px;row-gap:12px;align-items:start}
+ #appointmentStandalonePage .appointment-intro{grid-area:intro;margin-bottom:4px}
+ #appointmentStandalonePage .appointment-service-heading{grid-area:servicehead;margin:0}
+ #appointmentStandalonePage .appointment-service-list{grid-area:services;display:grid;grid-template-columns:1fr;gap:10px}
+ #appointmentStandalonePage .appointment-date-heading{grid-area:datehead;margin:0}
+ #appointmentStandalonePage .appointment-calendar{grid-area:calendar;margin:0}
+ #appointmentStandalonePage .appointment-time-heading{grid-area:timehead;margin:0}
+ #appointmentStandalonePage .appointment-time-slots{grid-area:times;margin:0}
+ #appointmentStandalonePage .appointment-customer-details{grid-area:details;margin-top:8px}
+ #appointmentStandalonePage .appointment-price-note{grid-area:note;margin:0}
+ #appointmentStandalonePage .appointment-submit{grid-area:submit;align-self:center;justify-self:end;min-width:230px}
+ #appointmentStandalonePage .appointment-form-status{grid-area:status;margin:0}
+ #appointmentStandalonePage .appointment-service-card{min-height:96px}
+}
+@media (max-width:899px){
+ #appointmentStandalonePage .appointment-standalone-inner{width:100%;padding:20px 14px}
+}
 </style></body></html>
