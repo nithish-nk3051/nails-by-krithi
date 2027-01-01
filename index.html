@@ -4310,4 +4310,36 @@ body.appointment-page-open{
  }
  #appointmentStandalonePage .appointment-calendar-top{position:relative!important;z-index:3!important;margin-bottom:0!important}
 }
+</style><style id="appointment-time-below-date-layout">
+@media (min-width:900px){
+ #appointmentStandalonePage #appointmentBookingPanel{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+  grid-template-areas:
+   "intro intro intro"
+   "servicehead datehead details"
+   "services calendar details"
+   "price timehead details"
+   "price times submit"!important;
+  column-gap:16px!important;
+  row-gap:10px!important;
+ }
+ #appointmentStandalonePage .appointment-time-heading{
+  grid-area:timehead!important;
+  margin:4px 0 0!important;
+  align-self:end!important;
+ }
+ #appointmentStandalonePage .appointment-time-slots{
+  grid-area:times!important;
+  margin:0!important;
+  align-self:start!important;
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:8px!important;
+ }
+ #appointmentStandalonePage .appointment-submit{
+  grid-area:submit!important;
+  align-self:end!important;
+ }
+}
 </style></body></html>
