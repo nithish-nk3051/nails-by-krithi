@@ -3854,4 +3854,30 @@ document.addEventListener('click',function(event){
 .my-appointment-entry,.my-appointments-empty{padding:18px;border:1px solid #eadfe4;border-radius:12px;background:#fbf8f9;margin:10px 0;color:#624d58;font:14px/1.6 Arial,sans-serif}
 .my-appointment-entry p{margin:7px 0}.my-appointment-entry small{color:#967b88}
 @media(max-width:650px){#appointmentStandalonePage{padding:16px}#appointmentStandalonePage #appointmentBookingPanel{padding:20px 16px}}
-</style><style id="appointment-edit-and-date-trigger">.appointment-date-trigger{display:inline-flex;align-items:center;gap:9px;border:1px solid #d9c9d1;border-radius:10px;background:#fff;color:#5b4350;padding:11px 14px;font:500 13px Arial,sans-serif;cursor:pointer}.appointment-date-trigger svg{width:17px;height:17px;fill:none;stroke:#9b7951;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.appointment-date-trigger .date-chevron{width:14px;height:14px;stroke:#765d68}.my-appointment-entry{display:flex;align-items:center;justify-content:space-between;gap:18px}.my-appointment-edit{flex:none;border:1px solid #b99561;border-radius:22px;background:#fff;color:#73543a;padding:9px 15px;font:500 13px Arial,sans-serif;cursor:pointer}@media(max-width:600px){.my-appointment-entry{align-items:flex-start;flex-direction:column}}</style></body></html>
+</style><style id="appointment-edit-and-date-trigger">.appointment-date-trigger{display:inline-flex;align-items:center;gap:9px;border:1px solid #d9c9d1;border-radius:10px;background:#fff;color:#5b4350;padding:11px 14px;font:500 13px Arial,sans-serif;cursor:pointer}.appointment-date-trigger svg{width:17px;height:17px;fill:none;stroke:#9b7951;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.appointment-date-trigger .date-chevron{width:14px;height:14px;stroke:#765d68}.my-appointment-entry{display:flex;align-items:center;justify-content:space-between;gap:18px}.my-appointment-edit{flex:none;border:1px solid #b99561;border-radius:22px;background:#fff;color:#73543a;padding:9px 15px;font:500 13px Arial,sans-serif;cursor:pointer}@media(max-width:600px){.my-appointment-entry{align-items:flex-start;flex-direction:column}}</style><style id="single-scrollbar-overlay-fix">
+/* Only the active full-screen account/appointment panel may scroll. */
+body:has(#krithiProfilePage.open),
+body.appointment-page-open{
+ overflow:hidden!important;
+ height:100vh!important;
+}
+#krithiProfilePage{
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+}
+#krithiProfilePage .profile-nav,
+#krithiProfilePage .profile-sidebar,
+#krithiProfilePage .profile-welcome,
+#krithiProfilePage .profile-nav-group{
+ overflow:visible!important;
+}
+#krithiProfilePage .profile-nav{min-height:0!important;scrollbar-width:none!important}
+#krithiProfilePage .profile-nav::-webkit-scrollbar{display:none!important}
+#appointmentStandalonePage{
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+}
+</style>
+</body></html>
