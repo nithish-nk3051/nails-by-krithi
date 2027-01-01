@@ -4135,4 +4135,66 @@ body.appointment-page-open{
 #appointmentStandalonePage .appointment-months>button{background:#fff!important;color:#563849!important;border:1px solid #e5d7de!important}
 #appointmentStandalonePage .appointment-months>button:disabled{opacity:.35!important}
 </style>
+
+<style id="appointment-calendar-bold-plum-reference">
+/* Final calendar styling matched to the user's second reference image. */
+#appointmentStandalonePage .appointment-calendar-popup,
+#appointmentStandalonePage #appointmentCalendarPopup{
+  background:#fffafa!important;border:1px solid #f1cbd7!important;border-radius:16px!important;
+  overflow:hidden!important;padding:0!important;box-shadow:0 5px 18px rgba(70,10,43,.06)!important;
+}
+#appointmentStandalonePage .appointment-months{
+  display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;
+  align-items:center!important;gap:8px!important;padding:12px 14px!important;
+  background:#650b3d!important;color:#fff!important;
+}
+#appointmentStandalonePage .appointment-months>div{display:block!important;min-width:0!important;background:transparent!important}
+#appointmentStandalonePage .appt-month{width:100%!important;background:transparent!important}
+#appointmentStandalonePage .appt-month h5{
+  margin:0!important;padding:5px 0!important;text-align:center!important;
+  color:#fff!important;background:transparent!important;
+  font:800 clamp(17px,1.35vw,21px)/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.01em!important;
+}
+#appointmentStandalonePage .appointment-months>button{
+  display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+  padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;
+  color:#fff!important;font:700 30px/1 Arial,sans-serif!important;box-shadow:none!important;
+}
+#appointmentStandalonePage .appointment-months>button:hover:not(:disabled){background:rgba(255,255,255,.14)!important;transform:none!important}
+#appointmentStandalonePage .appt-weekdays{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;
+  margin:10px 12px 5px!important;padding:8px 4px!important;border-radius:10px!important;background:#f9e3eb!important;
+}
+#appointmentStandalonePage .appt-weekdays span{
+  padding:0!important;text-align:center!important;color:#4b1231!important;
+  font:800 13px Arial,Helvetica,sans-serif!important;
+}
+#appointmentStandalonePage .appt-days{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;
+  padding:8px 12px 14px!important;background:#fffafa!important;
+}
+#appointmentStandalonePage .appt-day{
+  width:100%!important;min-width:0!important;min-height:clamp(34px,3vw,46px)!important;
+  aspect-ratio:1/1!important;border:0!important;border-radius:10px!important;
+  background:transparent!important;color:#4b1231!important;
+  font:800 clamp(14px,1.15vw,18px)/1 Arial,Helvetica,sans-serif!important;
+  text-decoration:none!important;box-shadow:none!important;
+}
+#appointmentStandalonePage .appt-day:not(:disabled):hover{background:#f8dce7!important;color:#650b3d!important}
+#appointmentStandalonePage .appt-day.selected{
+  background:#850d50!important;color:#fff!important;border:0!important;
+  border-radius:12px!important;box-shadow:0 3px 8px rgba(101,11,61,.2)!important;
+}
+#appointmentStandalonePage .appt-day:disabled,
+#appointmentStandalonePage .appt-day.past{color:#bdb4b9!important;text-decoration:none!important;opacity:1!important}
+#appointmentStandalonePage .appt-day.empty{visibility:hidden!important}
+@media(max-width:899px){
+ #appointmentStandalonePage .appointment-months{grid-template-columns:36px minmax(0,1fr) 36px!important;padding:10px!important}
+ #appointmentStandalonePage .appt-weekdays{margin:8px 8px 4px!important;padding:7px 2px!important}
+ #appointmentStandalonePage .appt-weekdays span{font-size:11px!important}
+ #appointmentStandalonePage .appt-days{gap:3px!important;padding:6px 8px 10px!important}
+ #appointmentStandalonePage .appt-day{min-height:40px!important;font-size:15px!important}
+}
+</style>
+
 </body></html>
