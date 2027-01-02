@@ -4488,7 +4488,13 @@ body.appointment-page-open{
 
 <style id="appointment-preferred-time-up-188px">
 /* Move the Preferred time heading and all four time buttons upward together. */
-#appointmentStandalonePage .appointment-time-heading,
+/* Keep the Preferred time heading fixed; adjust only the time buttons below. */
+#appointmentStandalonePage .appointment-time-heading{
+  position:relative!important;
+  top:0!important;
+  transform:none!important;
+  z-index:2!important;
+}
 #appointmentStandalonePage #appointmentTimeSlots{
   position:relative!important;
   top:-88px!important;
