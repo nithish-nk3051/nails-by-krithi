@@ -4571,4 +4571,28 @@ body.appointment-page-open{
 }
 </style>
 
+
+<script id="remove-stray-escaped-newline-text">
+/* Remove any standalone escaped newline markers accidentally rendered as page text. */
+(function(){
+  function cleanEscapedNewlineText(){
+    if(!document.body) return;
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const remove=[];
+    let node;
+    while((node=walker.nextNode())){
+      if(/^(?:\\\\n)+$/.test((node.nodeValue||"").trim())) remove.push(node);
+    }
+    remove.forEach(node=>node.parentNode&&node.parentNode.removeChild(node));
+  }
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",cleanEscapedNewlineText,{once:true});
+  }else{
+    cleanEscapedNewlineText();
+  }
+  const observer=new MutationObserver(cleanEscapedNewlineText);
+  if(document.body) observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body></html>
