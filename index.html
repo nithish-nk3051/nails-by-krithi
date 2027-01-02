@@ -4503,4 +4503,19 @@ body.appointment-page-open{
 }
 </style>
 
+
+<style id="appointment-mobile-calendar-overlap-fix">
+/* On compact screens, keep the preferred-time section in normal document flow
+   so it cannot cover calendar dates or the calendar footer. */
+@media (max-width:899px){
+  #appointmentStandalonePage .appointment-time-heading,
+  #appointmentStandalonePage #appointmentTimeSlots{
+    position:static!important;
+    top:auto!important;
+    transform:none!important;
+    z-index:auto!important;
+  }
+}
+</style>
+
 </body></html>
