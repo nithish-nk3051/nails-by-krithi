@@ -4545,4 +4545,14 @@ body.appointment-page-open{
 }
 </style>
 
+
+<style id="hide-time-section-while-calendar-open">
+/* Temporarily hide the preferred-time heading, helper text and time buttons
+   while the date calendar is expanded, preventing overlap with calendar dates. */
+#appointmentStandalonePage:has(#appointmentCalendarPopup:not([hidden])) .appointment-time-heading,
+#appointmentStandalonePage:has(#appointmentCalendarPopup:not([hidden])) #appointmentTimeSlots{
+  display:none!important;
+}
+</style>
+
 </body></html>
